@@ -72,7 +72,7 @@ def main():
             d1[k] = (cp - cm) / (2*DELTA[k])
             d2[k] = (cp - 2*cred0 + cm) / DELTA[k]**2
             np.savetxt(os.path.join(out, f"04_dC_d{k}_18x18_pFperUnit.csv"), d1[k]*1e12,
-                       delimiter=",", fmt="%.6f", header=f"dC_red/d{k} [pF/mm or pF/rad]", comments="")
+                       delimiter=",", fmt="%.6f", header=f"dC_red/d{k} [pF/m or pF/rad]", comments="")
             np.savetxt(os.path.join(out, f"05_d2C_d{k}2_18x18.csv"), d2[k]*1e12,
                        delimiter=",", fmt="%.6f", header=f"d2C_red/d{k}2", comments="")
 
