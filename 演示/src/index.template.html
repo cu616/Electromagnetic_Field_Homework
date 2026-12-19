@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>六自由度电容位移传感器敏感探头 · 交互式结果演示</title>
+<style>
+__DEMO_CSS__
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top" aria-label="回到页面顶部"><span class="brand-mark">EM·11</span><span>敏感探头 · 结果图解</span></a>
+    <nav class="topnav" aria-label="页面导航">
+      <a href="#structure">探头</a>
+      <a href="#matrix">电容矩阵</a>
+      <a href="#stiffness">刚度</a>
+      <a href="#readout">六路通道</a>
+      <a href="#verify">方法核验</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="eyebrow">ELECTROMAGNETIC FIELD · PROBLEM 11 · INTERACTIVE BRIEF</div>
+      <h1>六自由度电容位移传感器<br><em>敏感探头</em>，一页看懂。</h1>
+      <p class="hero-lede">从 19×19 分布电容矩阵，到静电软化刚度，再到 6 路差分通道的串扰——把 COMSOL 的矩阵结果，变成一个可以点、可以切换的交互演示。</p>
+      <div class="hero-tags">
+        <span class="hero-tag">A48 主布局 · 27 域 · εr=2.1</span>
+        <span class="hero-tag">1 V 注入 · TM 悬浮</span>
+        <span class="hero-tag">光滑 C¹ 固定网格 · __MESH_ELEMS__ 单元</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#stiffness">先看修正后的刚度 →</a>
+        <a class="btn btn-ghost" href="#matrix">打开电容矩阵 ↓</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <svg class="hero-svg" viewBox="0 0 520 500" role="img" aria-label="50毫米立方检验质量、18块外围极板的示意图">
+        <defs>
+          <radialGradient id="heroGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#35cbb4" stop-opacity=".30"/>
+            <stop offset="62%" stop-color="#198e86" stop-opacity=".10"/>
+            <stop offset="100%" stop-color="#0b2336" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="faceTop" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dcfbf5" stop-opacity=".92"/><stop offset="1" stop-color="#9bd9cf" stop-opacity=".5"/></linearGradient>
+          <linearGradient id="faceLeft" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2f8d92" stop-opacity=".85"/><stop offset="1" stop-color="#103d52" stop-opacity=".88"/></linearGradient>
+          <linearGradient id="faceRight" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#57b4aa" stop-opacity=".85"/><stop offset="1" stop-color="#134f5e" stop-opacity=".86"/></linearGradient>
+        </defs>
+        <circle cx="260" cy="248" r="206" fill="url(#heroGlow)"/>
+        <g fill="none" stroke="#77e4d2">
+          <circle cx="260" cy="248" r="188" stroke-opacity=".22"/>
+          <circle cx="260" cy="248" r="188" stroke-opacity=".22" stroke-dasharray="2 10"/>
+          <ellipse cx="260" cy="248" rx="224" ry="88" transform="rotate(-20 260 248)" stroke-opacity=".18" stroke-dasharray="4 8"/>
+          <ellipse cx="260" cy="248" rx="224" ry="88" transform="rotate(56 260 248)" stroke-opacity=".12" stroke-dasharray="4 8"/>
+        </g>
+        <g id="heroOrbit" transform="translate(260 248)"></g>
+        <g transform="translate(260 248)">
+          <polygon points="0,-86 104,-42 0,2 -104,-42" fill="url(#faceTop)" stroke="#c7fff5" stroke-opacity=".7" stroke-width="1.2"/>
+          <polygon points="-104,-42 0,2 0,108 -104,62" fill="url(#faceLeft)" stroke="#9fe7dd" stroke-opacity=".6" stroke-width="1.2"/>
+          <polygon points="0,2 104,-42 104,62 0,108" fill="url(#faceRight)" stroke="#9fe7dd" stroke-opacity=".6" stroke-width="1.2"/>
+          <path d="M0,-86 V2 V108" fill="none" stroke="#d6fff8" stroke-opacity=".6"/>
+          <text x="0" y="58" text-anchor="middle" fill="#f0fffb" font-family="Cascadia Mono,Consolas,monospace" font-size="29" font-weight="700">TM</text>
+          <text x="0" y="82" text-anchor="middle" fill="#c4f1e9" font-family="Cascadia Mono,Consolas,monospace" font-size="12">50×50×50 mm</text>
+        </g>
+        <g font-family="Cascadia Mono,Consolas,monospace" font-size="11" fill="#a8d3d5">
+          <text x="36" y="54">18 电极 / 1 悬浮 TM</text>
+          <text x="380" y="467" text-anchor="end">SCHEMATIC · NOT TO SCALE</text>
+        </g>
+      </svg>
+      <div class="hero-caption"><span><b>12 感应</b> + <b>6 注入</b></span><span>蓝色/绿色 = 电极类型</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="overview-wrap" id="overview" aria-label="核心数字">
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="kicker">分布电容矩阵</div>
+      <div class="stat-big">19×19</div>
+      <p>18 块极板 + 1 块悬浮检验质量（TM）<br>稳态源扫描一次得到</p>
+    </div>
+    <div class="stat-card">
+      <div class="kicker">固定网格 · 1 V 注入</div>
+      <div class="stat-big">6 / 6<small>负刚度</small></div>
+      <p>小步长散布 ≤__MAX_SPREAD__%<br>修正旧重划网格与阶跃权重伪影</p>
+    </div>
+    <div class="stat-card">
+      <div class="kicker">六路差分通道 · 25 mm 归一</div>
+      <div class="stat-big">__COND_NUM__<small>κ₂</small></div>
+      <p>线性小位移下可解<br>逐列归一最大串扰 __MAX_CROSSTALK__%</p>
+    </div>
+    <div class="stat-card">
+      <div class="kicker">同网格复核数据</div>
+      <div class="stat-big">__N_CASES__<small>个矩阵</small></div>
+      <p>±扰动 + 零变形基线（光滑 C¹ 余弦权重）<br>零变形差 __ZERO_DIFF__ pF</p>
+    </div>
+  </div>
+  <div class="short-note callout-accent"><strong>先记住一句话：</strong>旧数值刚度不是最终答案。保持同一网格、只让 TM 做小步长刚体位移后，六项静电刚度全部为负；这才是“越偏越被吸”的静电软化。</div>
+</section>
+
+<section class="section" id="structure">
+  <div class="section-inner">
+    <header class="section-head">
+      <div class="section-num">01</div>
+      <div>
+        <div class="kicker">THE PROBE</div>
+        <h2>先把探头看清楚：18 块极板环绕一块悬浮 TM</h2>
+        <p class="lead">点一下任意极板，查看它的编号、类型、自电容和与 TM 的互电容。三面图是各正面的示意；对侧 X− / Y− / Z− 的极板与这里对称。</p>
+      </div>
+    </header>
+    <div class="electrode-layout">
+      <div class="card faces-card">
+        <div class="card-head">
+          <div><div class="card-title">电极布局 · 点选极板</div><div class="card-sub">X+ / Y+ / Z+ 面的正视投影；Z+ 面是“口”字型布局</div></div>
+          <span class="tag teal">18 块极板</span>
+        </div>
+        <div class="faces-grid">
+          <div class="face-card">
+            <div class="face-title">X+ 面 <small>纵 = Z · 横 = Y</small></div>
+            <div class="facebox" data-face="xp"></div>
+            <p class="face-note">两块 X 感应板沿 Y 分开；X− 面用 X3/X4 镜像。</p>
+          </div>
+          <div class="face-card">
+            <div class="face-title">Y+ 面 <small>纵 = Z · 横 = X</small></div>
+            <div class="facebox" data-face="yp"></div>
+            <p class="face-note">感应 — 注入 — 感应；Y− 面用 Y6/Y9/Y10 镜像。</p>
+          </div>
+          <div class="face-card">
+            <div class="face-title">Z+ 面 <small>纵 = Y · 横 = X</small></div>
+            <div class="facebox" data-face="zp"></div>
+            <p class="face-note">“口”字型：两块长感应板立左右，两块注入板横上下。</p>
+          </div>
+        </div>
+        <div class="legend-inline">
+          <span><span class="swatch" style="background:#b8dcff;border:1px solid #4985c3"></span>感应极板（12）</span>
+          <span><span class="swatch" style="background:#bdecd3;border:1px solid #3f9d74"></span>注入极板（6）</span>
+          <span>TM 50×50×50 mm · 悬浮 Q=0</span>
+        </div>
+      </div>
+      <aside class="card plate-detail" id="plateDetail" aria-live="polite">
+        <div class="pd-id" id="pdId">PLATE 01 · SENSING</div>
+        <div class="pd-name" id="pdName">X1 感应（X+, y+）</div>
+        <div class="pd-grid">
+          <div class="pd-box"><div class="l">与 TM 互电容</div><div class="v" id="pdMutual">1.9692 pF</div></div>
+          <div class="pd-box"><div class="l">自电容（对角元）</div><div class="v" id="pdSelf">12.64 pF</div></div>
+        </div>
+        <div class="pd-used" id="pdUsed"></div>
+        <p class="pd-help">蓝色感应板是读数端；绿色注入板在 1 V 工作点施加电压，直流下 TM 通过电容分压得到 +__PHI_TM__ V。互电容取 |C<sub>i,TM</sub>|。</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="matrix">
+  <div class="section-inner">
+    <header class="section-head">
+      <div class="section-num">02</div>
+      <div>
+        <div class="kicker">THE CAPACITANCE MATRIX</div>
+        <h2>一张 19×19 矩阵，读出探头里的静电耦合</h2>
+        <p class="lead">行 / 列 1–18 是极板，19 是 TM。COMSOL 的稳态源扫描给出麦克斯韦电容矩阵 C<sub>M</sub>：对角是自电容，非对角为负的互电容；最后一行 / 列把 TM 与 18 块极板的耦合集中在一眼可见的位置。悬停或点击任意格子，看它的读数。</p>
+      </div>
+    </header>
+    <div class="matrix-layout">
+      <div class="card matrix-card">
+        <div class="card-head">
+          <div><div class="card-title">麦克斯韦电容矩阵 · C<sub>M</sub>（pF）</div><div class="card-sub">色深 = |C| 的对数；青 = 正，珊瑚 = 负；近零元只做浅色底<span class="only-mobile"> · 左右滑动查看 19 列</span></div></div>
+          <span class="tag">对称性 max __SYM_ORIG__ pF</span>
+        </div>
+        <div class="matrix-scroll">
+          <div class="matrix-grid" id="matrixGrid" role="grid" aria-label="19乘19麦克斯韦电容矩阵"></div>
+        </div>
+        <div class="matrix-legend">
+          <span><i class="swatch pos"></i>正值（自电容）</span>
+          <span><i class="swatch neg"></i>负值（互电容）</span>
+          <span><i class="swatch zero"></i>接近 0</span>
+          <span>行 = i · 列 = j · 点格子看 C[i,j]</span>
+        </div>
+        <div class="inline-facts">
+          <span class="tag teal">TM 自电容 __TM_SELF__ pF</span>
+          <span class="tag blue">最小特征值 __EIG_MIN__ pF · 正定</span>
+          <span class="tag">λmin 来自原始 19×19 矩阵</span>
+        </div>
+      </div>
+      <aside class="card detail-card" aria-live="polite">
+        <div class="kicker">SELECTED CELL</div>
+        <div class="cell-code" id="mxCellCode">C[19,19]</div>
+        <div class="cell-value" id="mxCellValue">30.800<small>pF</small></div>
+        <div class="cell-kind" id="mxCellKind">TM 自电容</div>
+        <p class="cell-note" id="mxCellNote">检验质量的对地自电容。所有与 TM 相关的互电容都可以在最后一行 / 列直接读到。</p>
+        <div class="group-list">
+          <h4>TM ↔ 极板互电容 · 按面汇总</h4>
+          <div id="mxGroups"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="stiffness">
+  <div class="section-inner">
+    <header class="section-head">
+      <div class="section-num">03</div>
+      <div>
+        <div class="kicker">ELECTROSTATIC STIFFNESS</div>
+        <h2>刚度修正：同一张网格，让符号和数值都可信</h2>
+        <p class="lead">旧法在每个 ±δ 工况都重划网格，二阶中心差分把网格差异放大：旧 x 甚至为正。新法用 Deformed Geometry 保持网格不变，只让 TM 做小步长刚体位移，再对悬浮 TM 的缩减矩阵 C<sub>red</sub> 求二阶导。下面六项为 1 V 注入下的推荐值；刚度按 V² 缩放。</p>
+      </div>
+    </header>
+    <div class="stiff-grid" id="stiffCards"></div>
+
+    <div class="charts-two">
+      <div class="card chart-card">
+        <div class="chart-title-row"><div class="chart-title">平动 · |k| 的旧 / 新对比</div><span class="chart-axis-note">单位 N/m · 对数刻度<span class="only-mobile"> · 左右滑动</span></span></div>
+        <div class="chart-legend"><span><i class="dot old"></i>旧：重划网格</span><span><i class="dot new"></i>新：固定网格拟合</span><span>标签保留 ± 符号</span></div>
+        <div class="log-chart" id="chartTrans"></div>
+      </div>
+      <div class="card chart-card">
+        <div class="chart-title-row"><div class="chart-title">转动 · |k| 的旧 / 新对比</div><span class="chart-axis-note">单位 N·m/rad · 对数刻度<span class="only-mobile"> · 左右滑动</span></span></div>
+        <div class="chart-legend"><span><i class="dot old"></i>旧：重划网格</span><span><i class="dot new"></i>新：固定网格拟合</span><span>标签保留 ± 符号</span></div>
+        <div class="log-chart" id="chartRot"></div>
+      </div>
+    </div>
+    <div class="short-note callout-accent" id="stiffInsight"></div>
+
+    <div class="card step-card">
+      <div class="chart-title-row">
+        <div><div class="chart-title">逐步长收敛 · 相对推荐值的偏差</div><div class="chart-axis-note">纵轴 = (k(step)/k_fit − 1)×100% · 越接近 0 越稳<span class="only-mobile"> · 左右滑动</span></div></div>
+        <span class="step-badge" id="stepSpread"></span>
+      </div>
+      <div class="step-tabs" id="stepTabs" role="tablist" aria-label="选择自由度查看收敛"></div>
+      <div class="step-meta"><span class="tag teal" id="stepDofLabel"></span><span class="note" id="stepFit"></span></div>
+      <div id="convChart" aria-live="polite"></div>
+      <div class="step-values" id="stepValues"></div>
+      <p class="step-note" id="stepNote"></p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="readout">
+  <div class="section-inner">
+    <header class="section-head">
+      <div class="section-num">04</div>
+      <div>
+        <div class="kicker">READOUT &amp; CROSSTALK</div>
+        <h2>六路差分通道：能测，也要知道串扰在哪</h2>
+        <p class="lead">12 块感应极板的电荷信号按对称极性组合成 6 路输出：x、y、z、θx、θy、θz。工作点为注入板 1 V、感应板 0 V、TM 悬浮。矩阵按 25 mm 力臂把转动列除以 0.025 m，统一成 pC/m 量纲，便于比较。切换上方按钮可看原始灵敏度 H 或逐列归一后的串扰。</p>
+      </div>
+    </header>
+    <div class="readout-layout">
+      <div class="card readout-card">
+        <div class="card-head">
+          <div><div class="card-title" id="chanTitle">逐列归一后的串扰</div><div class="card-sub" id="chanSub">每列除以该输入方向的对角灵敏度；对角线 = 100%（归一基准）</div></div>
+          <div class="seg-scroll"><div class="seg" role="tablist" aria-label="切换通道矩阵视图">
+            <button type="button" data-chan-mode="crosstalk" class="active" role="tab" aria-selected="true">串扰 %</button>
+            <button type="button" data-chan-mode="sensitivity" role="tab" aria-selected="false">灵敏度 H</button>
+          </div></div>
+        </div>
+        <div id="chanTable"></div>
+        <div class="chan-legend">
+          <div class="scale"><span>耦合弱</span><i></i><span>强</span></div>
+          <span id="chanLegendText">色深 = 串扰绝对值；悬停格子看输入→输出</span>
+        </div>
+        <div class="chan-hover" id="chanHover">悬停或聚焦任意格子：显示“输入 → 输出”的灵敏度 / 串扰。</div>
+      </div>
+      <aside class="card readout-card">
+        <div class="metric-row">
+          <div class="metric-box"><div class="num" id="metricCond">2.38</div><div class="cap">条件数 κ₂(H) · 25 mm 归一</div></div>
+          <div class="metric-box"><div class="num" id="metricCrosstalk">0.07%</div><div class="cap">逐列归一最大串扰 · <span id="metricWorst">θy→z</span></div></div>
+        </div>
+        <div style="margin-top:15px"><div class="kicker">SINGULAR VALUES · H</div><div class="sv-list" id="svList"></div></div>
+        <div class="coupling-title">最大的 5 个交叉项</div>
+        <ul class="coupling-list" id="couplingList"></ul>
+        <div class="coupling-title">差分输出定义 · Q<sub>i</sub> = 感应极板 i 的小信号电荷</div>
+        <div class="chan-defs" id="chanDefs"></div>
+        <div class="short-note">条件数 2.38 只说明这个 6×6 线性矩阵在数值上好解；它不表示硬件电路已经实现，也没有包含幅相失配、寄生电容与噪声。</div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="verify">
+  <div class="section-inner">
+    <header class="section-head">
+      <div class="section-num">05</div>
+      <div>
+        <div class="kicker">METHOD &amp; VERIFICATION</div>
+        <h2>结论怎么来的，以及哪些话还不能说满</h2>
+        <p class="lead">所有数字都来自本仓库的 COMSOL 6.3 A48 主布局模型（支撑板 εr=2.1 生效）与最新 CSV / NPZ；这个页面只是把结果重新组织成可交互的视图，不做实时求解。</p>
+      </div>
+    </header>
+    <div class="verify-grid">
+      <div class="card method-card">
+        <div class="kicker">SOLVE CHAIN</div>
+        <ol class="method-steps">
+          <li><b>几何与静电场</b><span>27 域：50 mm 立方 TM、18 块极板、6 块支撑板、2 mm 金属外框架；19 个导体终端，内腔 6 面接地。稳态源扫描得到 19×19 麦克斯韦电容矩阵。</span></li>
+          <li><b>悬浮 TM 与完整力公式</b><span>对 TM 做 Schur 消元，得到 18×18 的 C<sub>red</sub>；一阶虚位移给出静电力 / 力矩。完整式 ½φᵀ(∂C/∂ξ)φ 含框架电容项，不能和题目互电容形式混用。</span></li>
+          <li><b>固定网格二阶导（光滑 C¹ 余弦权重）</b><span>保持四面体网格拓扑不变，对空气域施加跨满 4 mm 间隙的光滑 C¹ 余弦变形权重（TM 刚体随动、极板与框架固定），消除早期窄过渡带网格剪切伪影，并用独立麦克斯韦应力张量法交叉验证。</span></li>
+          <li><b>六路差分解读</b><span>用现有 04 一阶导数与注入 1 V 工作点，求 12 块感应板的电荷变化；按对称极性组合成六路输出，再看 6×6 灵敏度与串扰。</span></li>
+        </ol>
+        <div class="file-links">
+          <a class="file-link" href="../结果/07_固定网格刚度复核.md" target="_blank" rel="noopener">07_固定网格刚度复核.md</a>
+          <a class="file-link" href="../结果/16_LISA文献对标与修正因子.md" target="_blank" rel="noopener">16_LISA文献对标</a>
+          <a class="file-link" href="../结果/屏蔽变体对比.md" target="_blank" rel="noopener">A48 接地保护环对照</a>
+          <a class="file-link" href="../结果/结果摘要.md" target="_blank" rel="noopener">结果摘要</a>
+          <a class="file-link" href="../报告_Typst/题目11_A48主布局研究报告.pdf" target="_blank" rel="noopener">研究报告 PDF</a>
+        </div>
+      </div>
+      <div class="card method-card">
+        <div class="kicker">CHECKS THAT PASS</div>
+        <ul class="check-list">
+          <li><span class="tic">✓</span><span><b>同网格复核：</b>__MESH_ELEMS__ 个单元；__N_CASES__ 个 19×19 矩阵（跨 4 mm 间隙光滑 C¹ 余弦权重，消除窄过渡带剪切伪影）。</span></li>
+          <li><span class="tic">✓</span><span><b>零变形一致性：</b>同网格零位移矩阵与已提交的 01 矩阵最大差 <b>__ZERO_DIFF__ pF</b>。</span></li>
+          <li><span class="tic">✓</span><span><b>刚度收敛与交叉验证：</b>六项小步长散布 ≤__MAX_SPREAD__%，并与独立 Maxwell 应力张量一阶差分刚度一致。</span></li>
+          <li><span class="tic">✓</span><span><b>矩阵质量：</b>原始 C 的最小特征值 __EIG_MIN__ pF，正定；对称性最大差 __SYM_ORIG__ pF；全部同网格工况最大差 __MAX_SYM_ALL__ pF。</span></li>
+          <li><span class="tic">✓</span><span><b>通道诊断：</b>H 的奇异值 [__SV_LIST__] pC/m；κ₂=__COND_NUM__，最大列归一交叉项 __MAX_CROSSTALK__%。</span></li>
+        </ul>
+        <div class="boundary"><b>边界与假设：</b>主布局采用 A48（48×48 包络，X 4 / Y 4 / Z 口 2.17 mm；支撑板 2 mm、εr=2.1 显式生效），支撑板 50×50 为假设，屏蔽槽 / 格栅未采用。读数是 <b>小位移线性模型</b>（大行程需用完整 C(ξ) 反演）；“条件数 __COND_NUM__” 不等于硬件性能。</div>
+        <p class="note" style="margin:12px 0 0">模型 SHA-256：<span style="font-family:var(--mono)">__MODEL_SHA__</span> · A48 主布局。早期重划网格对照数据保留于 `05_d2C_d*2_18x18.csv`。</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span><b>六自由度电容位移传感器敏感探头</b> · 交互式结果演示</span>
+    <span>数据来源：<code>结果/01、06、07</code> · 《电磁场与电磁波》课程研究小组（题目 11）</span>
+  </div>
+</footer>
+
+<script id="demo-data" type="application/json">__DEMO_DATA__</script>
+<script>
+__DEMO_JS__
+</script>
+</body>
+</html>

@@ -13,7 +13,7 @@
 import os, re, sys
 import numpy as np
 
-WS = r"J:\Jzhuomian\work\大三\电磁场\电磁场小组作业"
+WS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 PLATE_NAMES = [
     "1  X1 感应(X+,y+)", "2  X2 感应(X+,y-)", "3  X3 感应(X-,y+)", "4  X4 感应(X-,y-)",
@@ -164,7 +164,7 @@ def main():
     L.append("## 2. 静电刚度（六个自由度）\n")
     L.append(f"工作点：注入极板（5,6,15,16,17,18）加 1 V，感应极板 0 V，TM 悬浮（φ_TM = **{phi_TM:+.4f} V**）；刚度按 V² 缩放。\n")
     L.append("### 2.1 由虚位移数值二阶差分（13 工况）\n")
-    L.append("$$k_\\xi=-\\frac12\\varphi^{\\mathsf T}\\frac{\\partial^2 C}{\\partial\\xi^2}\\varphi$$\n")
+    L.append("$$k_\\xi=-\\frac12\\varphi_p^{\\mathsf T}\\frac{\\partial^2 C_{\\rm red}}{\\partial\\xi^2}\\varphi_p = -\\frac12\\varphi^{\\mathsf T}\\frac{\\partial^2 C}{\\partial\\xi^2}\\varphi + C_{TT}\\!\\left(\\frac{\\partial\\varphi_T}{\\partial\\xi}\\right)^2$$\n")
     L.append("| 自由度 | 数值刚度 | 单位 |")
     L.append("|---|---|---|")
     for k in DOF:
