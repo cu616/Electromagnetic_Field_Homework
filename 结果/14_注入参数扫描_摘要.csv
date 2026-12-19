@@ -1,0 +1,8 @@
+﻿family,n_total,n_nonzero_force,force_exact_sparse_pass,force_local_pass,force_mutual_pass,force_tm_pass,kdiag_all6_pass,note
+single,6,6,6,6,6,0,6,ternary ±1/0; zero-force symmetric modes excluded from rel%
+nonnegative63,63,56,63,56,41,0,6,ternary ±1/0; zero-force symmetric modes excluded from rel%
+sign32,32,24,32,24,24,24,0,ternary ±1/0; zero-force symmetric modes excluded from rel%
+ternary364,364,340,364,340,307,28,10,ternary ±1/0; zero-force symmetric modes excluded from rel%
+"uniform[-1,1]",5000,4990,100.0%,100.00%,91.00%,0.14%,1.32%,random continuous
+"gaussN(0,1)",5000,4998,100.0%,100.00%,91.26%,0.06%,1.54%,random continuous
+"positiveU(0,1)",5000,4971,100.0%,100.00%,76.97%,0.06%,0.00%,random continuous

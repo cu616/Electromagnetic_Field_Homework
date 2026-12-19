@@ -1,0 +1,1083 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>六自由度电容位移传感器敏感探头 · 交互式结果演示</title>
+<style>
+:root{
+  --bg:#f2f6fa; --card:#ffffff; --ink:#10243b; --muted:#5b6e84; --line:#dde7f1;
+  --soft:#edf3fa; --navy:#0c2037; --navy2:#103845;
+  --teal:#0a9b8a; --teal-ink:#087266; --teal-soft:#dff7f2; --coral:#df6c4f;
+  --coral-soft:#fff0e9; --gold:#c7963f; --blue:#4a86cf; --blue-soft:#e8f2ff;
+  --shadow:0 18px 55px rgba(16,36,59,.08); --shadow-sm:0 6px 18px rgba(16,36,59,.06);
+  --mono:"Cascadia Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --sans:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:86px}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:
+  radial-gradient(circle at 12% 12%,rgba(77,180,167,.08),transparent 30rem),
+  radial-gradient(circle at 90% 32%,rgba(74,134,207,.07),transparent 32rem),var(--bg);
+  font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+button{font:inherit}
+a{color:var(--teal-ink)}
+a:hover{text-decoration-color:var(--teal)}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 14px;border:2px solid var(--teal);z-index:100}
+.skip:focus{left:8px}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(242,246,250,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(16,36,59,.08)}
+.topbar-inner{max-width:1180px;margin:0 auto;padding:11px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.09em;color:var(--ink);white-space:nowrap;text-decoration:none}
+.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--ink);color:#c8fff3;font:700 11px/1 var(--mono);letter-spacing:.03em}
+.topnav{display:flex;gap:3px;overflow-x:auto;scrollbar-width:none}
+.topnav::-webkit-scrollbar{display:none}
+.topnav a{padding:7px 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:13px;font-weight:600;white-space:nowrap}
+.topnav a:hover,.topnav a.active{color:var(--ink);background:#e1edf8}
+.hero{position:relative;overflow:hidden;color:#edf9f6;background:
+  radial-gradient(circle at 82% 45%,rgba(29,184,158,.23),transparent 26rem),
+  radial-gradient(circle at 8% 20%,rgba(80,128,196,.22),transparent 26rem),
+  linear-gradient(135deg,#0a1b2d 0%,#102a40 48%,#0a3035 100%)}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(169,225,219,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(169,225,219,.06) 1px,transparent 1px);background-size:52px 52px;mask-image:linear-gradient(90deg,transparent,#000 35%,#000 70%,transparent)}
+.hero-inner{position:relative;max-width:1180px;margin:0 auto;padding:74px 24px 100px;display:grid;grid-template-columns:1.13fr .87fr;gap:48px;align-items:center}
+.eyebrow{display:flex;align-items:center;gap:10px;font:700 11px/1.4 var(--mono);letter-spacing:.14em;color:#6fe0ce;text-transform:uppercase}
+.eyebrow:before{content:"";width:28px;height:1px;background:#6fe0ce;opacity:.65}
+.hero h1{font-size:clamp(38px,4.1vw,56px);line-height:1.08;letter-spacing:-.045em;margin:20px 0 22px;font-weight:780}
+.hero h1 em{font-style:normal;color:#7fe6d4}
+.hero-lede{font-size:16px;line-height:1.86;color:#b7cfdb;max-width:640px;margin:0}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 30px}
+.hero-tag{padding:7px 11px;border:1px solid rgba(151,231,220,.22);border-radius:999px;background:rgba(255,255,255,.045);color:#cfeee8;font-size:12px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border-radius:999px;padding:11px 17px;font-size:13px;font-weight:750;border:1px solid transparent;transition:transform .16s,background .16s}
+.btn:hover{transform:translateY(-1px);text-decoration:none}
+.btn-primary{background:#70e1ce;color:#06252a}
+.btn-ghost{color:#d8f1ec;border-color:rgba(170,233,226,.3);background:rgba(255,255,255,.035)}
+.hero-visual{background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018));border:1px solid rgba(141,229,217,.25);border-radius:30px;padding:16px 16px 12px;box-shadow:0 32px 90px rgba(0,0,0,.25)}
+.hero-svg{width:100%;height:auto;display:block}
+.hero-caption{display:flex;justify-content:space-between;gap:12px;padding:2px 8px 4px;color:#a9cbcf;font-size:11px;letter-spacing:.02em}
+.hero-caption b{color:#def9f4;font-weight:650}
+.overview-wrap{position:relative;z-index:4;max-width:1180px;margin:-44px auto 0;padding:0 24px}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat-card{background:var(--card);border:1px solid #e0e9f2;border-radius:20px;padding:19px 20px;box-shadow:var(--shadow-sm);min-height:132px}
+.stat-card .kicker{color:var(--muted);font-size:10.5px;letter-spacing:.09em}
+.stat-big{font:750 31px/1.1 var(--mono);letter-spacing:-.04em;margin:12px 0 5px;color:var(--ink)}
+.stat-big small{font:650 14px/1 var(--mono);letter-spacing:0;color:var(--teal-ink);margin-left:4px}
+.stat-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}
+.section{padding:88px 0 0}
+.section-inner{max-width:1180px;margin:0 auto;padding:0 24px}
+.section-head{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;align-items:start;margin-bottom:27px}
+.section-num{font:750 12px/1 var(--mono);color:var(--teal);padding-top:9px;letter-spacing:.08em}
+.kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--teal-ink)}
+h2{font-size:clamp(29px,3.2vw,43px);line-height:1.17;letter-spacing:-.035em;margin:6px 0 10px;font-weight:760}
+.lead{color:var(--muted);font-size:15px;line-height:1.86;max-width:880px;margin:0}
+.card{background:var(--card);border:1px solid #e0e9f2;border-radius:22px;box-shadow:var(--shadow-sm)}
+.note{color:var(--muted);font-size:12px;line-height:1.65}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;background:var(--soft);color:var(--muted);font-size:11.5px;font-weight:650}
+.tag.teal{background:var(--teal-soft);color:var(--teal-ink)}
+.tag.coral{background:var(--coral-soft);color:#9d472d}
+.tag.blue{background:var(--blue-soft);color:#2e609c}
+hr.soft{border:0;border-top:1px solid var(--line);margin:18px 0}
+.matrix-layout{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(290px,.68fr);gap:16px}
+.matrix-card{padding:19px 18px 15px;min-width:0}
+.card-head{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:14px}
+.card-title{font-weight:760;font-size:18px;letter-spacing:-.01em}
+.card-sub{color:var(--muted);font-size:12px;line-height:1.55;margin-top:3px}
+.matrix-scroll{overflow-x:auto;padding-bottom:4px}
+.matrix-grid{display:grid;grid-template-columns:34px repeat(19,23px);gap:3px;align-items:center;width:max-content;margin:0 auto}
+.mx-axis{font:600 10px/1 var(--mono);color:#71859a;text-align:center}
+.mx-axis.tm{color:var(--teal-ink)}
+.mx-corner{font:600 7.5px/1.1 var(--mono);color:#8697a9;text-align:center}
+.mcell{appearance:none;border:0;padding:0;border-radius:5px;width:23px;height:23px;cursor:crosshair;line-height:1;transition:outline .12s,transform .12s;position:relative}
+.mcell:hover,.mcell:focus-visible{outline:2px solid var(--ink);outline-offset:1px;z-index:2;transform:scale(1.08)}
+.mcell.selected{outline:2px solid var(--ink);outline-offset:1px;z-index:2}
+.matrix-legend{display:flex;flex-wrap:wrap;gap:9px 14px;align-items:center;margin:14px 2px 0;color:var(--muted);font-size:11.5px}
+.swatch{display:inline-block;width:13px;height:13px;border-radius:4px;vertical-align:-2px;margin-right:4px}
+.swatch.pos{background:rgba(10,155,138,.72)}.swatch.neg{background:rgba(223,108,79,.72)}.swatch.zero{background:#edf3fa;border:1px solid var(--line)}
+.detail-card{padding:20px}
+.cell-code{font:700 12px/1 var(--mono);color:var(--muted);letter-spacing:.02em;margin:12px 0 8px}
+.cell-value{font:750 clamp(30px,4vw,42px)/1.1 var(--mono);letter-spacing:-.05em}
+.cell-value small{font-size:17px;font-weight:650;color:var(--teal-ink);letter-spacing:0;margin-left:4px}
+.cell-kind{font-size:13px;color:var(--muted);margin-top:3px}
+.cell-note{font-size:12.5px;color:var(--muted);margin:14px 0 0;line-height:1.7}
+.group-list{margin-top:17px;border-top:1px solid var(--line);padding-top:13px}
+.group-list h4{font-size:11px;letter-spacing:.1em;color:var(--muted);margin:0 0 8px;text-transform:uppercase}
+.group-row{display:grid;grid-template-columns:74px 1fr 82px;gap:8px;align-items:center;font-size:11.5px;padding:4px 0}
+.group-row .gname{font-weight:650;color:var(--ink)}
+.group-row .gbar{height:5px;border-radius:99px;background:#e7eef6;overflow:hidden}
+.group-row .gbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),#83dfd1)}
+.group-row .gvalue{text-align:right;font:600 11px/1.2 var(--mono);color:var(--muted)}
+.inline-facts{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.stiff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.kcard{padding:16px 18px 15px;position:relative;overflow:hidden}
+.kcard:after{content:"";position:absolute;right:-20px;top:-30px;width:110px;height:110px;background:radial-gradient(circle,rgba(10,155,138,.1),transparent 65%);pointer-events:none}
+.kcard-top{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.k-symbol{font:750 22px/1 var(--mono);letter-spacing:-.04em}
+.k-name{font-size:11.5px;color:var(--muted);padding-top:5px}
+.k-value{font:750 clamp(22px,2.6vw,29px)/1.2 var(--mono);letter-spacing:-.04em;margin:15px 0 2px;color:var(--ink)}
+.k-unit{font-size:11.5px;color:var(--muted)}
+.k-pill{display:inline-block;margin-top:11px;padding:2px 7px;border-radius:6px;background:var(--teal-soft);color:var(--teal-ink);font-size:10.5px;font-weight:700}
+.charts-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.chart-card{padding:18px 20px 15px;min-width:0}
+.chart-title-row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.chart-title{font-size:15px;font-weight:760}
+.chart-axis-note{font-size:10.5px;color:var(--muted)}
+.chart-legend{display:flex;flex-wrap:wrap;gap:10px 15px;font-size:11px;color:var(--muted);margin:7px 0 10px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+.dot.old{background:transparent;border:2px solid var(--coral)}
+.dot.new{background:var(--teal);border:2px solid var(--teal)}
+.log-chart{padding-top:2px}
+.log-row{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:center;padding:3px 0 5px}
+.log-sym{font:750 15px/1 var(--mono);color:var(--ink)}
+.log-track{position:relative;height:31px;margin:0 8px 18px 3px}
+.log-track:before{content:"";position:absolute;left:0;right:0;top:14px;height:1px;background:linear-gradient(90deg,#d7e4ef,#b9cabf)}
+.log-connect{position:absolute;top:13px;height:2px;background:repeating-linear-gradient(90deg,#95aabc 0 4px,transparent 4px 7px)}
+.log-marker{position:absolute;top:7px;width:14px;height:14px;border-radius:50%;transform:translateX(-50%);z-index:2}
+.log-marker.old{background:#fff;border:2px solid var(--coral)}
+.log-marker.new{background:var(--teal);border:2px solid #fff;box-shadow:0 0 0 1px var(--teal)}
+.log-tick{position:absolute;top:24px;transform:translateX(-50%);font:600 9.5px/1 var(--mono);color:#7d91a4;white-space:nowrap}
+.log-caption{grid-column:2;display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted);margin:-12px 12px 0 3px}
+.log-caption b{font-family:var(--mono);font-size:11px;color:var(--ink);font-weight:650}
+.log-caption .is-pos b{color:#b14a2e}
+.short-note{background:#f7fafd;border:1px solid var(--line);border-radius:14px;padding:12px 15px;margin-top:14px;color:var(--muted);font-size:12.5px;line-height:1.7}
+.short-note strong{color:var(--ink)}
+.callout-accent{border-left:3px solid var(--teal);background:#f1faf8}
+.step-card{padding:20px 20px 16px;margin-top:16px}
+.step-tabs{display:flex;flex-wrap:wrap;gap:5px;margin:11px 0 12px}
+.pill{border:1px solid #d5e0ec;background:#fff;color:var(--muted);border-radius:999px;padding:5px 11px;cursor:pointer;font-size:11.5px;font-weight:700;transition:.15s}
+.pill:hover{border-color:var(--teal);color:var(--teal-ink)}
+.pill.active{background:var(--ink);border-color:var(--ink);color:#e7fdf8}
+.step-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:3px 0 8px}
+.step-badge{font:650 10.5px/1.2 var(--mono);padding:4px 8px;border-radius:6px;background:var(--teal-soft);color:var(--teal-ink)}
+.conv-svg{display:block;width:100%;height:auto;min-height:220px}
+.step-values{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.step-value{font:600 10.5px/1.2 var(--mono);color:var(--muted);background:#f5f9fc;border:1px solid #e5edf4;border-radius:7px;padding:4px 7px}
+.step-value.excluded{border-color:#f0c3a9;background:#fff7f1}
+.step-note{font-size:12px;color:var(--muted);margin-top:9px}
+.readout-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(310px,.92fr);gap:16px}
+.readout-card{padding:19px 20px 17px}
+.seg-scroll{overflow-x:auto}
+.seg{display:inline-flex;background:#eef4fa;border:1px solid #e1eaf2;border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;border-radius:8px;padding:6px 10px;cursor:pointer;color:var(--muted);font-size:11.5px;font-weight:750;white-space:nowrap}
+.seg button.active{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(16,36,59,.1)}
+.chan-hover{font-size:12px;color:var(--muted);border-top:1px solid var(--line);margin-top:9px;padding-top:10px;min-height:42px}
+.chan-hover b{color:var(--ink)}
+table.chan-table{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed;margin-top:9px}
+.chan-table th{font:650 11px/1.2 var(--mono);color:var(--muted);padding:3px 2px;text-align:center}
+.chan-table th.rowh{text-align:right;width:45px}
+.chan-table td{padding:0}
+.chan-cell{border:0;display:block;width:100%;border-radius:7px;min-height:39px;font:650 11.5px/1.2 var(--mono);color:var(--ink);text-align:center;cursor:default;white-space:nowrap}
+.chan-cell.diag{outline:1px solid rgba(16,36,59,.18);outline-offset:-1px}
+.chan-cell.zero{opacity:.45}
+.chan-legend{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:11px;color:var(--muted);font-size:10.5px;flex-wrap:wrap}
+.scale{display:flex;align-items:center;gap:6px}
+.scale i{display:block;width:86px;height:7px;border-radius:99px;background:linear-gradient(90deg,rgba(10,155,138,.06),rgba(10,155,138,.8))}
+.metric-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.metric-box{background:#f7fafc;border:1px solid #e5edf5;border-radius:14px;padding:11px 12px}
+.metric-box .num{font:750 26px/1.15 var(--mono);letter-spacing:-.04em}
+.metric-box .cap{font-size:10.5px;color:var(--muted);line-height:1.5;margin-top:3px}
+.sv-list{display:grid;gap:5px;margin-top:5px}
+.sv-row{display:grid;grid-template-columns:24px 1fr 54px;gap:7px;align-items:center;font:600 10.5px/1 var(--mono);color:var(--muted)}
+.sv-track{height:5px;border-radius:99px;background:#e8eff6;overflow:hidden}
+.sv-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#87d7c9,var(--teal))}
+.sv-val{text-align:right;color:var(--ink)}
+.coupling-title{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:800;margin:17px 0 7px}
+.coupling-list{display:grid;gap:5px;margin:0;padding:0;list-style:none}
+.coupling-list li{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:1px dashed #e4edf5;padding:5px 0;font-size:12px}
+.coupling-list .flow{color:var(--muted)}
+.coupling-list .cval{font:700 11px/1.2 var(--mono);color:#a05030}
+.chan-defs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}
+.chan-def{border:1px solid #e1eaf2;border-radius:10px;padding:9px 10px;background:#fff}
+.chan-def b{font:750 11px/1.2 var(--mono);color:var(--teal-ink);margin-right:5px}
+.chan-def span{font-size:11.5px;color:var(--muted)}
+.electrode-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(270px,.7fr);gap:16px}
+.faces-card{padding:18px 18px 17px}
+.faces-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.face-card{min-width:0}
+.face-title{font-size:13px;font-weight:760;margin-bottom:6px;display:flex;justify-content:space-between;align-items:baseline}
+.face-title small{font-size:10px;font-weight:500;color:var(--muted)}
+.facebox{position:relative;aspect-ratio:1.01/1;border:1.5px solid #a8bfd3;border-radius:9px;background:linear-gradient(145deg,#f8fbff,#edf5fc);overflow:hidden}
+.faceplate{position:absolute;border:1.2px solid;padding:0;margin:0;cursor:pointer;display:flex;align-items:center;justify-content:center;font:750 18px/1 var(--mono);transition:transform .14s,box-shadow .14s}
+.faceplate:hover{transform:translateY(-1px);z-index:3}
+.faceplate.sense{background:#b8dcff;border-color:#4985c3;color:#1c4f86}
+.faceplate.inj{background:#bdecd3;border-color:#3f9d74;color:#1e6846}
+.faceplate.active{box-shadow:0 0 0 3px var(--ink),0 7px 14px rgba(16,36,59,.18);z-index:4}
+.face-note{font-size:10.5px;color:var(--muted);margin:5px 1px 0;line-height:1.5}
+.legend-inline{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;font-size:11.5px;color:var(--muted)}
+.plate-detail{padding:20px}
+.pd-id{font:750 12px/1 var(--mono);color:var(--teal-ink);letter-spacing:.04em}
+.pd-name{font-size:23px;font-weight:760;letter-spacing:-.02em;margin:10px 0 12px;line-height:1.25}
+.pd-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pd-box{background:#f7fafc;border:1px solid #e2ecf5;border-radius:12px;padding:10px}
+.pd-box .v{font:750 18px/1.2 var(--mono);letter-spacing:-.02em;margin-top:4px}
+.pd-box .l{font-size:10.5px;color:var(--muted)}
+.pd-used{margin-top:13px;font-size:12px;color:var(--muted)}
+.pd-used .tag{margin:4px 3px 0 0}
+.pd-help{font-size:12px;color:var(--muted);margin-top:14px}
+.verify-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}
+.method-card{padding:20px 22px}
+.method-steps{list-style:none;padding:0;margin:0;counter-reset:m}
+.method-steps li{position:relative;padding:0 0 15px 37px;counter-increment:m}
+.method-steps li:before{content:counter(m);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--teal-soft);color:var(--teal-ink);font:750 11px/1 var(--mono)}
+.method-steps li:after{content:"";position:absolute;left:11px;top:26px;bottom:3px;width:1px;background:#dbe9ed}
+.method-steps li:last-child{padding-bottom:0}.method-steps li:last-child:after{display:none}
+.method-steps b{display:block;font-size:14px;margin-bottom:2px}
+.method-steps span{color:var(--muted);font-size:12.5px;line-height:1.7}
+.check-list{display:grid;gap:8px;margin:13px 0 0;padding:0;list-style:none}
+.check-list li{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;border:1px solid #e2edf1;border-radius:11px;background:#f8fcfa;font-size:12px;color:var(--muted);line-height:1.6}
+.check-list .tic{display:grid;place-items:center;width:19px;height:19px;flex:0 0 19px;border-radius:50%;background:var(--teal-soft);color:var(--teal-ink);font-weight:900;font-size:11px;margin-top:1px}
+.check-list b{color:var(--ink)}
+.boundary{background:#fff8f1;border:1px solid #f2dfc9;border-radius:14px;padding:13px 15px;margin-top:14px;font-size:12px;color:#73563e;line-height:1.75}
+.boundary b{color:#68452b}
+.file-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.file-link{display:inline-flex;align-items:center;gap:7px;text-decoration:none;border:1px solid #dbe7f0;border-radius:9px;padding:7px 10px;background:#fff;color:var(--teal-ink);font-size:11.5px;font-weight:650}
+.file-link:hover{background:#f2faf8;text-decoration:none}
+.file-link:before{content:"↗";font:700 13px/1 var(--mono)}
+.footer{margin-top:72px;border-top:1px solid var(--line);padding:23px 24px 40px;color:#71869a;font-size:11px}
+.footer-inner{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
+.footer b{color:var(--muted)}
+.footer code{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.only-mobile{display:none}
+@media(max-width:760px){
+  .card-head{flex-wrap:wrap}
+  .log-chart{overflow-x:auto;padding-bottom:3px}
+  .log-chart .log-row{min-width:520px}
+  #convChart{overflow-x:auto}
+  #convChart .conv-svg{min-width:620px}
+  .only-mobile{display:inline}
+  .chan-cell{font-size:10px;min-height:36px}
+  .seg-scroll{overflow:visible}
+}
+@media(max-width:1020px){
+  .hero-inner{grid-template-columns:1fr;gap:30px;padding-top:58px;padding-bottom:96px}.hero-visual{max-width:640px}
+  .matrix-layout,.readout-layout,.electrode-layout,.verify-grid{grid-template-columns:1fr}
+  .stiff-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+  .topbar-inner{padding:10px 16px;gap:10px}.topnav a{padding:6px 8px;font-size:12px}.brand span:last-child{display:none}
+  .hero-inner{padding-left:18px;padding-right:18px;padding-top:48px;padding-bottom:92px}
+  .hero h1{font-size:clamp(27px,8.2vw,42px)}.hero-lede{font-size:14.5px}
+  .overview-wrap,.section-inner{padding-left:16px;padding-right:16px}
+  .stat-grid{grid-template-columns:repeat(2,1fr);gap:9px}.stat-card{padding:15px;min-height:115px}.stat-big{font-size:25px}
+  .section{padding-top:62px}.section-head{grid-template-columns:35px 1fr;gap:7px;margin-bottom:20px}.section-num{padding-top:6px}
+  .charts-two{grid-template-columns:minmax(0,1fr)}.stiff-grid{grid-template-columns:repeat(2,1fr);gap:8px}.kcard{padding:13px}.k-value{font-size:20px}.k-symbol{font-size:19px}
+  .matrix-card,.readout-card,.method-card,.faces-card,.detail-card,.plate-detail{padding:15px}
+  .faces-grid{grid-template-columns:1fr;gap:17px}.facebox{max-width:330px;margin:0 auto}.face-note{text-align:center}
+  .hero-caption{font-size:10px}
+}
+@media(max-width:420px){
+  .stiff-grid{grid-template-columns:1fr 1fr}.k-name{display:none}.stat-big small{display:block;margin-left:0;margin-top:4px}
+  .k-value{font-size:18px}.log-caption{flex-direction:column;gap:1px}.log-row{grid-template-columns:26px 1fr}
+  .hero-actions .btn{width:100%;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+@media print{
+  .topbar,.hero-actions,.step-tabs,.seg,.file-links{display:none!important}
+  body{background:#fff;font-size:11px}.hero{background:#102a40!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .section{padding-top:30px}.card,.stat-card{box-shadow:none;break-inside:avoid}.hero-inner{grid-template-columns:1.2fr .8fr;padding-bottom:44px}.overview-wrap{margin-top:12px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top" aria-label="回到页面顶部"><span class="brand-mark">EM·11</span><span>敏感探头 · 结果图解</span></a>
+    <nav class="topnav" aria-label="页面导航">
+      <a href="#structure">探头</a>
+      <a href="#matrix">电容矩阵</a>
+      <a href="#stiffness">刚度</a>
+      <a href="#readout">六路通道</a>
+      <a href="#verify">方法核验</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="eyebrow">ELECTROMAGNETIC FIELD · PROBLEM 11 · INTERACTIVE BRIEF</div>
+      <h1>六自由度电容位移传感器<br><em>敏感探头</em>，一页看懂。</h1>
+      <p class="hero-lede">从 19×19 分布电容矩阵，到静电软化刚度，再到 6 路差分通道的串扰——把 COMSOL 的矩阵结果，变成一个可以点、可以切换的交互演示。</p>
+      <div class="hero-tags">
+        <span class="hero-tag">A48 主布局 · 27 域 · εr=2.1</span>
+        <span class="hero-tag">1 V 注入 · TM 悬浮</span>
+        <span class="hero-tag">光滑 C¹ 固定网格 · 349,355 单元</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#stiffness">先看修正后的刚度 →</a>
+        <a class="btn btn-ghost" href="#matrix">打开电容矩阵 ↓</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <svg class="hero-svg" viewBox="0 0 520 500" role="img" aria-label="50毫米立方检验质量、18块外围极板的示意图">
+        <defs>
+          <radialGradient id="heroGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#35cbb4" stop-opacity=".30"/>
+            <stop offset="62%" stop-color="#198e86" stop-opacity=".10"/>
+            <stop offset="100%" stop-color="#0b2336" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="faceTop" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dcfbf5" stop-opacity=".92"/><stop offset="1" stop-color="#9bd9cf" stop-opacity=".5"/></linearGradient>
+          <linearGradient id="faceLeft" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2f8d92" stop-opacity=".85"/><stop offset="1" stop-color="#103d52" stop-opacity=".88"/></linearGradient>
+          <linearGradient id="faceRight" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#57b4aa" stop-opacity=".85"/><stop offset="1" stop-color="#134f5e" stop-opacity=".86"/></linearGradient>
+        </defs>
+        <circle cx="260" cy="248" r="206" fill="url(#heroGlow)"/>
+        <g fill="none" stroke="#77e4d2">
+          <circle cx="260" cy="248" r="188" stroke-opacity=".22"/>
+          <circle cx="260" cy="248" r="188" stroke-opacity=".22" stroke-dasharray="2 10"/>
+          <ellipse cx="260" cy="248" rx="224" ry="88" transform="rotate(-20 260 248)" stroke-opacity=".18" stroke-dasharray="4 8"/>
+          <ellipse cx="260" cy="248" rx="224" ry="88" transform="rotate(56 260 248)" stroke-opacity=".12" stroke-dasharray="4 8"/>
+        </g>
+        <g id="heroOrbit" transform="translate(260 248)"></g>
+        <g transform="translate(260 248)">
+          <polygon points="0,-86 104,-42 0,2 -104,-42" fill="url(#faceTop)" stroke="#c7fff5" stroke-opacity=".7" stroke-width="1.2"/>
+          <polygon points="-104,-42 0,2 0,108 -104,62" fill="url(#faceLeft)" stroke="#9fe7dd" stroke-opacity=".6" stroke-width="1.2"/>
+          <polygon points="0,2 104,-42 104,62 0,108" fill="url(#faceRight)" stroke="#9fe7dd" stroke-opacity=".6" stroke-width="1.2"/>
+          <path d="M0,-86 V2 V108" fill="none" stroke="#d6fff8" stroke-opacity=".6"/>
+          <text x="0" y="58" text-anchor="middle" fill="#f0fffb" font-family="Cascadia Mono,Consolas,monospace" font-size="29" font-weight="700">TM</text>
+          <text x="0" y="82" text-anchor="middle" fill="#c4f1e9" font-family="Cascadia Mono,Consolas,monospace" font-size="12">50×50×50 mm</text>
+        </g>
+        <g font-family="Cascadia Mono,Consolas,monospace" font-size="11" fill="#a8d3d5">
+          <text x="36" y="54">18 电极 / 1 悬浮 TM</text>
+          <text x="380" y="467" text-anchor="end">SCHEMATIC · NOT TO SCALE</text>
+        </g>
+      </svg>
+      <div class="hero-caption"><span><b>12 感应</b> + <b>6 注入</b></span><span>蓝色/绿色 = 电极类型</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="overview-wrap" id="overview" aria-label="核心数字">
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="kicker">分布电容矩阵</div>
+      <div class="stat-big">19×19</div>
+      <p>18 块极板 + 1 块悬浮检验质量（TM）<br>稳态源扫描一次得到</p>
+    </div>
+    <div class="stat-card">
+      <div class="kicker">固定网格 · 1 V 注入</div>
+      <div class="stat-big">6 / 6<small>负刚度</small></div>
+      <p>小步长散布 ≤0.08%<br>修正旧重划网格与阶跃权重伪影</p>
+    </div>
+    <div class="stat-card">
+      <div class="kicker">六路差分通道 · 25 mm 归一</div>
+      <div class="stat-big">2.38<small>κ₂</small></div>
+      <p>线性小位移下可解<br>逐列归一最大串扰 0.07%</p>
+    </div>
+    <div class="stat-card">
+      <div class="kicker">同网格复核数据</div>
+      <div class="stat-big">27<small>个矩阵</small></div>
+      <p>±扰动 + 零变形基线（光滑 C¹ 余弦权重）<br>零变形差 4.97×10⁻⁹ pF</p>
+    </div>
+  </div>
+  <div class="short-note callout-accent"><strong>先记住一句话：</strong>旧数值刚度不是最终答案。保持同一网格、只让 TM 做小步长刚体位移后，六项静电刚度全部为负；这才是“越偏越被吸”的静电软化。</div>
+</section>
+
+<section class="section" id="structure">
+  <div class="section-inner">
+    <header class="section-head">
+      <div class="section-num">01</div>
+      <div>
+        <div class="kicker">THE PROBE</div>
+        <h2>先把探头看清楚：18 块极板环绕一块悬浮 TM</h2>
+        <p class="lead">点一下任意极板，查看它的编号、类型、自电容和与 TM 的互电容。三面图是各正面的示意；对侧 X− / Y− / Z− 的极板与这里对称。</p>
+      </div>
+    </header>
+    <div class="electrode-layout">
+      <div class="card faces-card">
+        <div class="card-head">
+          <div><div class="card-title">电极布局 · 点选极板</div><div class="card-sub">X+ / Y+ / Z+ 面的正视投影；Z+ 面是“口”字型布局</div></div>
+          <span class="tag teal">18 块极板</span>
+        </div>
+        <div class="faces-grid">
+          <div class="face-card">
+            <div class="face-title">X+ 面 <small>纵 = Z · 横 = Y</small></div>
+            <div class="facebox" data-face="xp"></div>
+            <p class="face-note">两块 X 感应板沿 Y 分开；X− 面用 X3/X4 镜像。</p>
+          </div>
+          <div class="face-card">
+            <div class="face-title">Y+ 面 <small>纵 = Z · 横 = X</small></div>
+            <div class="facebox" data-face="yp"></div>
+            <p class="face-note">感应 — 注入 — 感应；Y− 面用 Y6/Y9/Y10 镜像。</p>
+          </div>
+          <div class="face-card">
+            <div class="face-title">Z+ 面 <small>纵 = Y · 横 = X</small></div>
+            <div class="facebox" data-face="zp"></div>
+            <p class="face-note">“口”字型：两块长感应板立左右，两块注入板横上下。</p>
+          </div>
+        </div>
+        <div class="legend-inline">
+          <span><span class="swatch" style="background:#b8dcff;border:1px solid #4985c3"></span>感应极板（12）</span>
+          <span><span class="swatch" style="background:#bdecd3;border:1px solid #3f9d74"></span>注入极板（6）</span>
+          <span>TM 50×50×50 mm · 悬浮 Q=0</span>
+        </div>
+      </div>
+      <aside class="card plate-detail" id="plateDetail" aria-live="polite">
+        <div class="pd-id" id="pdId">PLATE 01 · SENSING</div>
+        <div class="pd-name" id="pdName">X1 感应（X+, y+）</div>
+        <div class="pd-grid">
+          <div class="pd-box"><div class="l">与 TM 互电容</div><div class="v" id="pdMutual">1.9692 pF</div></div>
+          <div class="pd-box"><div class="l">自电容（对角元）</div><div class="v" id="pdSelf">12.64 pF</div></div>
+        </div>
+        <div class="pd-used" id="pdUsed"></div>
+        <p class="pd-help">蓝色感应板是读数端；绿色注入板在 1 V 工作点施加电压，直流下 TM 通过电容分压得到 +0.1735 V。互电容取 |C<sub>i,TM</sub>|。</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="matrix">
+  <div class="section-inner">
+    <header class="section-head">
+      <div class="section-num">02</div>
+      <div>
+        <div class="kicker">THE CAPACITANCE MATRIX</div>
+        <h2>一张 19×19 矩阵，读出探头里的静电耦合</h2>
+        <p class="lead">行 / 列 1–18 是极板，19 是 TM。COMSOL 的稳态源扫描给出麦克斯韦电容矩阵 C<sub>M</sub>：对角是自电容，非对角为负的互电容；最后一行 / 列把 TM 与 18 块极板的耦合集中在一眼可见的位置。悬停或点击任意格子，看它的读数。</p>
+      </div>
+    </header>
+    <div class="matrix-layout">
+      <div class="card matrix-card">
+        <div class="card-head">
+          <div><div class="card-title">麦克斯韦电容矩阵 · C<sub>M</sub>（pF）</div><div class="card-sub">色深 = |C| 的对数；青 = 正，珊瑚 = 负；近零元只做浅色底<span class="only-mobile"> · 左右滑动查看 19 列</span></div></div>
+          <span class="tag">对称性 max 3.34×10⁻¹¹ pF</span>
+        </div>
+        <div class="matrix-scroll">
+          <div class="matrix-grid" id="matrixGrid" role="grid" aria-label="19乘19麦克斯韦电容矩阵"></div>
+        </div>
+        <div class="matrix-legend">
+          <span><i class="swatch pos"></i>正值（自电容）</span>
+          <span><i class="swatch neg"></i>负值（互电容）</span>
+          <span><i class="swatch zero"></i>接近 0</span>
+          <span>行 = i · 列 = j · 点格子看 C[i,j]</span>
+        </div>
+        <div class="inline-facts">
+          <span class="tag teal">TM 自电容 30.800 pF</span>
+          <span class="tag blue">最小特征值 3.530 pF · 正定</span>
+          <span class="tag">λmin 来自原始 19×19 矩阵</span>
+        </div>
+      </div>
+      <aside class="card detail-card" aria-live="polite">
+        <div class="kicker">SELECTED CELL</div>
+        <div class="cell-code" id="mxCellCode">C[19,19]</div>
+        <div class="cell-value" id="mxCellValue">30.800<small>pF</small></div>
+        <div class="cell-kind" id="mxCellKind">TM 自电容</div>
+        <p class="cell-note" id="mxCellNote">检验质量的对地自电容。所有与 TM 相关的互电容都可以在最后一行 / 列直接读到。</p>
+        <div class="group-list">
+          <h4>TM ↔ 极板互电容 · 按面汇总</h4>
+          <div id="mxGroups"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="stiffness">
+  <div class="section-inner">
+    <header class="section-head">
+      <div class="section-num">03</div>
+      <div>
+        <div class="kicker">ELECTROSTATIC STIFFNESS</div>
+        <h2>刚度修正：同一张网格，让符号和数值都可信</h2>
+        <p class="lead">旧法在每个 ±δ 工况都重划网格，二阶中心差分把网格差异放大：旧 x 甚至为正。新法用 Deformed Geometry 保持网格不变，只让 TM 做小步长刚体位移，再对悬浮 TM 的缩减矩阵 C<sub>red</sub> 求二阶导。下面六项为 1 V 注入下的推荐值；刚度按 V² 缩放。</p>
+      </div>
+    </header>
+    <div class="stiff-grid" id="stiffCards"></div>
+
+    <div class="charts-two">
+      <div class="card chart-card">
+        <div class="chart-title-row"><div class="chart-title">平动 · |k| 的旧 / 新对比</div><span class="chart-axis-note">单位 N/m · 对数刻度<span class="only-mobile"> · 左右滑动</span></span></div>
+        <div class="chart-legend"><span><i class="dot old"></i>旧：重划网格</span><span><i class="dot new"></i>新：固定网格拟合</span><span>标签保留 ± 符号</span></div>
+        <div class="log-chart" id="chartTrans"></div>
+      </div>
+      <div class="card chart-card">
+        <div class="chart-title-row"><div class="chart-title">转动 · |k| 的旧 / 新对比</div><span class="chart-axis-note">单位 N·m/rad · 对数刻度<span class="only-mobile"> · 左右滑动</span></span></div>
+        <div class="chart-legend"><span><i class="dot old"></i>旧：重划网格</span><span><i class="dot new"></i>新：固定网格拟合</span><span>标签保留 ± 符号</span></div>
+        <div class="log-chart" id="chartRot"></div>
+      </div>
+    </div>
+    <div class="short-note callout-accent" id="stiffInsight"></div>
+
+    <div class="card step-card">
+      <div class="chart-title-row">
+        <div><div class="chart-title">逐步长收敛 · 相对推荐值的偏差</div><div class="chart-axis-note">纵轴 = (k(step)/k_fit − 1)×100% · 越接近 0 越稳<span class="only-mobile"> · 左右滑动</span></div></div>
+        <span class="step-badge" id="stepSpread"></span>
+      </div>
+      <div class="step-tabs" id="stepTabs" role="tablist" aria-label="选择自由度查看收敛"></div>
+      <div class="step-meta"><span class="tag teal" id="stepDofLabel"></span><span class="note" id="stepFit"></span></div>
+      <div id="convChart" aria-live="polite"></div>
+      <div class="step-values" id="stepValues"></div>
+      <p class="step-note" id="stepNote"></p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="readout">
+  <div class="section-inner">
+    <header class="section-head">
+      <div class="section-num">04</div>
+      <div>
+        <div class="kicker">READOUT &amp; CROSSTALK</div>
+        <h2>六路差分通道：能测，也要知道串扰在哪</h2>
+        <p class="lead">12 块感应极板的电荷信号按对称极性组合成 6 路输出：x、y、z、θx、θy、θz。工作点为注入板 1 V、感应板 0 V、TM 悬浮。矩阵按 25 mm 力臂把转动列除以 0.025 m，统一成 pC/m 量纲，便于比较。切换上方按钮可看原始灵敏度 H 或逐列归一后的串扰。</p>
+      </div>
+    </header>
+    <div class="readout-layout">
+      <div class="card readout-card">
+        <div class="card-head">
+          <div><div class="card-title" id="chanTitle">逐列归一后的串扰</div><div class="card-sub" id="chanSub">每列除以该输入方向的对角灵敏度；对角线 = 100%（归一基准）</div></div>
+          <div class="seg-scroll"><div class="seg" role="tablist" aria-label="切换通道矩阵视图">
+            <button type="button" data-chan-mode="crosstalk" class="active" role="tab" aria-selected="true">串扰 %</button>
+            <button type="button" data-chan-mode="sensitivity" role="tab" aria-selected="false">灵敏度 H</button>
+          </div></div>
+        </div>
+        <div id="chanTable"></div>
+        <div class="chan-legend">
+          <div class="scale"><span>耦合弱</span><i></i><span>强</span></div>
+          <span id="chanLegendText">色深 = 串扰绝对值；悬停格子看输入→输出</span>
+        </div>
+        <div class="chan-hover" id="chanHover">悬停或聚焦任意格子：显示“输入 → 输出”的灵敏度 / 串扰。</div>
+      </div>
+      <aside class="card readout-card">
+        <div class="metric-row">
+          <div class="metric-box"><div class="num" id="metricCond">2.38</div><div class="cap">条件数 κ₂(H) · 25 mm 归一</div></div>
+          <div class="metric-box"><div class="num" id="metricCrosstalk">0.07%</div><div class="cap">逐列归一最大串扰 · <span id="metricWorst">θy→z</span></div></div>
+        </div>
+        <div style="margin-top:15px"><div class="kicker">SINGULAR VALUES · H</div><div class="sv-list" id="svList"></div></div>
+        <div class="coupling-title">最大的 5 个交叉项</div>
+        <ul class="coupling-list" id="couplingList"></ul>
+        <div class="coupling-title">差分输出定义 · Q<sub>i</sub> = 感应极板 i 的小信号电荷</div>
+        <div class="chan-defs" id="chanDefs"></div>
+        <div class="short-note">条件数 2.38 只说明这个 6×6 线性矩阵在数值上好解；它不表示硬件电路已经实现，也没有包含幅相失配、寄生电容与噪声。</div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="verify">
+  <div class="section-inner">
+    <header class="section-head">
+      <div class="section-num">05</div>
+      <div>
+        <div class="kicker">METHOD &amp; VERIFICATION</div>
+        <h2>结论怎么来的，以及哪些话还不能说满</h2>
+        <p class="lead">所有数字都来自本仓库的 COMSOL 6.3 A48 主布局模型（支撑板 εr=2.1 生效）与最新 CSV / NPZ；这个页面只是把结果重新组织成可交互的视图，不做实时求解。</p>
+      </div>
+    </header>
+    <div class="verify-grid">
+      <div class="card method-card">
+        <div class="kicker">SOLVE CHAIN</div>
+        <ol class="method-steps">
+          <li><b>几何与静电场</b><span>27 域：50 mm 立方 TM、18 块极板、6 块支撑板、2 mm 金属外框架；19 个导体终端，内腔 6 面接地。稳态源扫描得到 19×19 麦克斯韦电容矩阵。</span></li>
+          <li><b>悬浮 TM 与完整力公式</b><span>对 TM 做 Schur 消元，得到 18×18 的 C<sub>red</sub>；一阶虚位移给出静电力 / 力矩。完整式 ½φᵀ(∂C/∂ξ)φ 含框架电容项，不能和题目互电容形式混用。</span></li>
+          <li><b>固定网格二阶导（光滑 C¹ 余弦权重）</b><span>保持四面体网格拓扑不变，对空气域施加跨满 4 mm 间隙的光滑 C¹ 余弦变形权重（TM 刚体随动、极板与框架固定），消除早期窄过渡带网格剪切伪影，并用独立麦克斯韦应力张量法交叉验证。</span></li>
+          <li><b>六路差分解读</b><span>用现有 04 一阶导数与注入 1 V 工作点，求 12 块感应板的电荷变化；按对称极性组合成六路输出，再看 6×6 灵敏度与串扰。</span></li>
+        </ol>
+        <div class="file-links">
+          <a class="file-link" href="../结果/07_固定网格刚度复核.md" target="_blank" rel="noopener">07_固定网格刚度复核.md</a>
+          <a class="file-link" href="../结果/16_LISA文献对标与修正因子.md" target="_blank" rel="noopener">16_LISA文献对标</a>
+          <a class="file-link" href="../结果/屏蔽变体对比.md" target="_blank" rel="noopener">A48 接地保护环对照</a>
+          <a class="file-link" href="../结果/结果摘要.md" target="_blank" rel="noopener">结果摘要</a>
+          <a class="file-link" href="../报告_Typst/题目11_A48主布局研究报告.pdf" target="_blank" rel="noopener">研究报告 PDF</a>
+        </div>
+      </div>
+      <div class="card method-card">
+        <div class="kicker">CHECKS THAT PASS</div>
+        <ul class="check-list">
+          <li><span class="tic">✓</span><span><b>同网格复核：</b>349,355 个单元；27 个 19×19 矩阵（跨 4 mm 间隙光滑 C¹ 余弦权重，消除窄过渡带剪切伪影）。</span></li>
+          <li><span class="tic">✓</span><span><b>零变形一致性：</b>同网格零位移矩阵与已提交的 01 矩阵最大差 <b>4.97×10⁻⁹ pF</b>。</span></li>
+          <li><span class="tic">✓</span><span><b>刚度收敛与交叉验证：</b>六项小步长散布 ≤0.08%，并与独立 Maxwell 应力张量一阶差分刚度一致。</span></li>
+          <li><span class="tic">✓</span><span><b>矩阵质量：</b>原始 C 的最小特征值 3.530 pF，正定；对称性最大差 3.34×10⁻¹¹ pF；全部同网格工况最大差 6.47×10⁻¹¹ pF。</span></li>
+          <li><span class="tic">✓</span><span><b>通道诊断：</b>H 的奇异值 [260.98, 226.87, 161.45, 159.97, 143.02, 109.82] pC/m；κ₂=2.38，最大列归一交叉项 0.07%。</span></li>
+        </ul>
+        <div class="boundary"><b>边界与假设：</b>主布局采用 A48（48×48 包络，X 4 / Y 4 / Z 口 2.17 mm；支撑板 2 mm、εr=2.1 显式生效），支撑板 50×50 为假设，屏蔽槽 / 格栅未采用。读数是 <b>小位移线性模型</b>（大行程需用完整 C(ξ) 反演）；“条件数 2.38” 不等于硬件性能。</div>
+        <p class="note" style="margin:12px 0 0">模型 SHA-256：<span style="font-family:var(--mono)">47d2b110…</span> · A48 主布局。早期重划网格对照数据保留于 `05_d2C_d*2_18x18.csv`。</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span><b>六自由度电容位移传感器敏感探头</b> · 交互式结果演示</span>
+    <span>数据来源：<code>结果/01、06、07</code> · 《电磁场与电磁波》课程研究小组（题目 11）</span>
+  </div>
+</footer>
+
+<script id="demo-data" type="application/json">{"plates":[{"id":1,"name":"X1 感应（X+, y+）","short":"X1","kind":"sense","tm":1.96915347,"self":12.64113871},{"id":2,"name":"X2 感应（X+, y−）","short":"X2","kind":"sense","tm":1.96943186,"self":12.6470544},{"id":3,"name":"X3 感应（X−, y+）","short":"X3","kind":"sense","tm":1.96947793,"self":12.64496304},{"id":4,"name":"X4 感应（X−, y−）","short":"X4","kind":"sense","tm":1.96931718,"self":12.64067905},{"id":5,"name":"Y5 注入（Y+）","short":"Y5","kind":"inject","tm":1.44561388,"self":8.58901784},{"id":6,"name":"Y6 注入（Y−）","short":"Y6","kind":"inject","tm":1.44582348,"self":8.59078065},{"id":7,"name":"Y7 感应（Y+, z+）","short":"Y7","kind":"sense","tm":1.9485362,"self":10.55368671},{"id":8,"name":"Y8 感应（Y+, z−）","short":"Y8","kind":"sense","tm":1.94850618,"self":10.55216231},{"id":9,"name":"Y9 感应（Y−, z+）","short":"Y9","kind":"sense","tm":1.9482162,"self":10.55188627},{"id":10,"name":"Y10 感应（Y−, z−）","short":"Y10","kind":"sense","tm":1.94809344,"self":10.55186914},{"id":11,"name":"Z11 感应（Z+, x+）","short":"Z11","kind":"sense","tm":1.89930564,"self":10.54683936},{"id":12,"name":"Z12 感应（Z+, x−）","short":"Z12","kind":"sense","tm":1.89962772,"self":10.54973574},{"id":13,"name":"Z13 感应（Z−, x+）","short":"Z13","kind":"sense","tm":1.89948049,"self":10.55157887},{"id":14,"name":"Z14 感应（Z−, x−）","short":"Z14","kind":"sense","tm":1.89922741,"self":10.55303499},{"id":15,"name":"Z15 注入（Z+, y+）","short":"Z15","kind":"inject","tm":0.61300333,"self":3.74612763},{"id":16,"name":"Z16 注入（Z+, y−）","short":"Z16","kind":"inject","tm":0.61347271,"self":3.7489226},{"id":17,"name":"Z17 注入（Z−, y+）","short":"Z17","kind":"inject","tm":0.61338551,"self":3.74849415},{"id":18,"name":"Z18 注入（Z−, y−）","short":"Z18","kind":"inject","tm":0.61328573,"self":3.74583625}],"matrix":[[12.64113871,-0.74073712,-0.0,-0.0,-0.01063556,-3e-08,-0.01341744,-0.01343263,-9e-07,-9e-07,-0.05702044,-2e-08,-0.0570916,-2e-08,-1.054e-05,-1e-08,-1.055e-05,-1e-08,-1.96915347],[-0.74073712,12.6470544,0.0,-0.0,-3e-08,-0.01061692,-9.1e-07,-9e-07,-0.01341227,-0.01342936,-0.05712978,-2e-08,-0.05713171,-2e-08,-1e-08,-1.058e-05,-1e-08,-1.056e-05,-1.96943186],[-0.0,0.0,12.64496304,-0.74060441,-0.01061642,-3e-08,-0.01342508,-0.01344269,-9.1e-07,-9e-07,-2e-08,-0.0571304,-2e-08,-0.0570381,-1.053e-05,-1e-08,-1.054e-05,-1e-08,-1.96947793],[-0.0,-0.0,-0.74060441,12.64067905,-3e-08,-0.01063123,-9e-07,-9.1e-07,-0.01342169,-0.01341433,-2e-08,-0.05703649,-2e-08,-0.05712919,-1e-08,-1.048e-05,-1e-08,-1.058e-05,-1.96931718],[-0.01063556,-3e-08,-0.01061642,-3e-08,8.58901784,-0.0,-0.71269438,-0.71249895,-0.0,-0.0,-1.936e-05,-1.929e-05,-1.932e-05,-1.928e-05,-2.4e-07,-0.0,-2.4e-07,-0.0,-1.44561388],[-3e-08,-0.01061692,-3e-08,-0.01063123,-0.0,8.59078065,-0.0,-0.0,-0.7124713,-0.71250725,-1.927e-05,-1.936e-05,-1.937e-05,-1.937e-05,-0.0,-2.4e-07,-0.0,-2.4e-07,-1.44582348],[-0.01341744,-9.1e-07,-0.01342508,-9e-07,-0.71269438,-0.0,10.55368671,-0.00031652,-0.0,-0.0,-0.02263432,-0.02259189,-4.7e-07,-4.7e-07,-0.03056308,-0.0,-0.0,-0.0,-1.9485362],[-0.01343263,-9e-07,-0.01344269,-9.1e-07,-0.71249895,0.0,-0.00031652,10.55216231,0.0,-0.0,-4.7e-07,-4.7e-07,-0.0226073,-0.0226264,-0.0,0.0,-0.03057972,-0.0,-1.94850618],[-9e-07,-0.01341227,-9.1e-07,-0.01342169,-0.0,-0.7124713,-0.0,0.0,10.55188627,-0.00031646,-0.02254229,-0.02264174,-4.8e-07,-4.7e-07,-0.0,-0.0305466,0.0,-0.0,-1.9482162],[-9e-07,-0.01342936,-9e-07,-0.01341433,-0.0,-0.71250725,0.0,-0.0,-0.00031646,10.55186914,-4.7e-07,-4.7e-07,-0.02262277,-0.02258224,0.0,-0.0,-0.0,-0.03059066,-1.94809344],[-0.05702044,-0.05712978,-2e-08,-2e-08,-1.936e-05,-1.927e-05,-0.02263432,-4.7e-07,-0.02254229,-4.7e-07,10.54683936,-0.00128511,-0.0,-0.0,-0.36976644,-0.37018904,-0.0,-0.0,-1.89930564],[-2e-08,-2e-08,-0.0571304,-0.05703649,-1.929e-05,-1.936e-05,-0.02259189,-4.7e-07,-0.02264174,-4.7e-07,-0.00128511,10.54973574,0.0,-0.0,-0.36976764,-0.37050255,-0.0,-0.0,-1.89962772],[-0.0570916,-0.05713171,-2e-08,-2e-08,-1.932e-05,-1.937e-05,-4.7e-07,-0.0226073,-4.8e-07,-0.02262277,-0.0,-0.0,10.55157887,-0.00128497,-0.0,-0.0,-0.37048258,-0.36956244,-1.89948049],[-2e-08,-2e-08,-0.0570381,-0.05712919,-1.928e-05,-1.937e-05,-4.7e-07,-0.0226264,-4.7e-07,-0.02258224,0.0,-0.0,-0.00128497,10.55303499,-0.0,-0.0,-0.36968729,-0.3700369,-1.89922741],[-1.054e-05,-1e-08,-1.053e-05,-1e-08,-2.4e-07,-0.0,-0.03056308,-0.0,-0.0,-0.0,-0.36976644,-0.36976764,-0.0,-0.0,3.74612763,-6.861e-05,-0.0,-0.0,-0.61300333],[-1e-08,-1.058e-05,-1e-08,-1.048e-05,-0.0,-2.4e-07,-0.0,-0.0,-0.0305466,-0.0,-0.37018904,-0.37050255,-0.0,-0.0,-6.861e-05,3.7489226,-0.0,-0.0,-0.61347271],[-1.055e-05,-1e-08,-1.054e-05,-1e-08,-2.4e-07,0.0,-0.0,-0.03057972,0.0,-0.0,-0.0,-0.0,-0.37048258,-0.36968729,0.0,0.0,3.74849415,-6.862e-05,-0.61338551],[-1e-08,-1.056e-05,-1e-08,-1.058e-05,-0.0,-2.4e-07,-0.0,-0.0,-0.0,-0.03059066,-0.0,-0.0,-0.36956244,-0.3700369,-0.0,-0.0,-6.862e-05,3.74583625,-0.61328573],[-1.96915347,-1.96943186,-1.96947793,-1.96931718,-1.44561388,-1.44582348,-1.9485362,-1.94850618,-1.9482162,-1.94809344,-1.89930564,-1.89962772,-1.89948049,-1.89922741,-0.61300333,-0.61347271,-0.61338551,-0.61328573,30.79973052]],"groups":[{"name":"X 感应","min":1.96915347,"max":1.96947793},{"name":"Y 注入","min":1.44561388,"max":1.44582348},{"name":"Y 感应","min":1.94809344,"max":1.9485362},{"name":"Z 感应","min":1.89922741,"max":1.89962772},{"name":"Z 注入","min":0.61300333,"max":0.61347271}],"matrixStats":{"sym":3.3429728974506345e-11,"eigmin":3.52998539721155,"tmSelf":30.79973052},"stiffness":[{"id":"x","symbol":"x","name":"x 平移","unit":"N/m","isRot":false,"fit":-7.99603824e-09,"spread":0.04672770106910439,"old":1.10438121e-08,"analytic":-9.48802667e-09,"steps":[{"ampLabel":"31.25 μm","k":-7.99628876e-09,"devPct":0.003133051549797372,"excluded":false},{"ampLabel":"62.5 μm","k":-7.99703345e-09,"devPct":0.012446288651069004,"excluded":false},{"ampLabel":"125 μm","k":-8.00002594e-09,"devPct":0.04987094709043571,"excluded":false}]},{"id":"y","symbol":"y","name":"y 平移","unit":"N/m","isRot":false,"fit":-1.05771786e-07,"spread":0.07513554623746002,"old":-6.56622997e-08,"analytic":-1.38105549e-07,"steps":[{"ampLabel":"62.5 μm","k":-1.05798293e-07,"devPct":0.02506055820972186,"excluded":false},{"ampLabel":"125 μm","k":-1.05877815e-07,"devPct":0.10024317827062035,"excluded":false}]},{"id":"z","symbol":"z","name":"z 平移","unit":"N/m","isRot":false,"fit":-8.6768545e-08,"spread":0.07319143312402974,"old":-4.27918137e-08,"analytic":-1.1902614e-07,"steps":[{"ampLabel":"62.5 μm","k":-8.67897269e-08,"devPct":0.024411957121106553,"excluded":false},{"ampLabel":"125 μm","k":-8.68532728e-08,"devPct":0.09764805898264672,"excluded":false}]},{"id":"rotx","symbol":"θx","name":"绕 x 转动","unit":"N·m/rad","isRot":true,"fit":-3.99893851e-11,"spread":0.00789841535125224,"old":1.04747267e-10,"analytic":null,"steps":[{"ampLabel":"0.05°","k":-3.99899868e-11,"devPct":0.0015046492925385735,"excluded":false},{"ampLabel":"0.125°","k":-3.99931455e-11,"devPct":0.009403495429083364,"excluded":false}]},{"id":"roty","symbol":"θy","name":"绕 y 转动","unit":"N·m/rad","isRot":true,"fit":-1.0991124e-11,"spread":0.0047418529175915535,"old":2.46052015e-11,"analytic":null,"steps":[{"ampLabel":"0.05°","k":-1.09912233e-11,"devPct":0.0009034562798104773,"excluded":false},{"ampLabel":"0.125°","k":-1.09917445e-11,"devPct":0.005645464467507466,"excluded":false}]},{"id":"rotz","symbol":"θz","name":"绕 z 转动","unit":"N·m/rad","isRot":true,"fit":-2.64125869e-11,"spread":0.007657686301546821,"old":5.7815286e-11,"analytic":null,"steps":[{"ampLabel":"0.05°","k":-2.64129722e-11,"devPct":0.0014587741876903593,"excluded":false},{"ampLabel":"0.125°","k":-2.64149949e-11,"devPct":0.009116865413894004,"excluded":false}]}],"readout":{"labels":["x","y","z","θx","θy","θz"],"H":[[260.97693,-0.00664247,-0.00893088,-0.0013408,-0.0030172,-0.0242808],[-0.00069013,161.44561,-0.00245157,-0.0702096,0.010914,0.0118924],[-0.07332489,0.00271153,226.86756,0.04244,-0.1060564,0.0455972],[0.00122297,-0.02186999,0.01029479,143.02136,-0.0122892,0.0109844],[-0.05123033,-0.01121997,0.03193145,-0.0624392,159.96653,-0.0017124],[-0.00188178,0.00883085,0.00190874,-0.0034064,-0.0369084,109.81854]],"X":[[1.0,-4.1143703e-05,-3.936605e-05,-9.3748231e-06,-1.8861445e-05,-0.00022109927],[-2.6444099e-06,1.0,-1.0806172e-05,-0.00049090288,6.8226771e-05,0.00010829136],[-0.00028096311,1.6795316e-05,1.0,0.00029673888,-0.00066299118,0.00041520492],[4.686123e-06,-0.00013546352,4.5377972e-05,1.0,-7.6823569e-05,0.00010002318],[-0.00019630214,-6.9496905e-05,0.0001407493,-0.00043657254,1.0,-1.5592995e-05],[-7.2105223e-06,5.4698609e-05,8.4134548e-06,-2.3817421e-05,-0.00023072576,1.0]],"singular":[260.97699199973545,226.867560648622,161.44572933122774,159.9666092405825,143.02115964514869,109.81852721963102],"cond":2.3764386447998507,"maxCrosstalk":0.00066299118,"topCouplings":[{"from":4,"to":2,"value":-0.00066299118},{"from":3,"to":1,"value":-0.00049090288},{"from":3,"to":4,"value":-0.00043657254},{"from":5,"to":2,"value":0.00041520492},{"from":3,"to":2,"value":0.00029673888}],"channels":[{"id":"x","symbol":"x","expr":"Q3 + Q4 − (Q1 + Q2)","pos":[3,4],"neg":[1,2],"note":"X− 面两板 − X+ 面两板"},{"id":"y","symbol":"y","expr":"Q9 + Q10 − (Q7 + Q8)","pos":[9,10],"neg":[7,8],"note":"Y− 面两板 − Y+ 面两板"},{"id":"z","symbol":"z","expr":"Q13 + Q14 − (Q11 + Q12)","pos":[13,14],"neg":[11,12],"note":"Z− 面两板 − Z+ 面两板"},{"id":"rotx","symbol":"θx","expr":"Q7 + Q10 − (Q8 + Q9)","pos":[7,10],"neg":[8,9],"note":"Y 面四板的对角差动组合"},{"id":"roty","symbol":"θy","expr":"Q11 + Q14 − (Q12 + Q13)","pos":[11,14],"neg":[12,13],"note":"Z 面四板的对角差动组合"},{"id":"rotz","symbol":"θz","expr":"Q1 + Q4 − (Q2 + Q3)","pos":[1,4],"neg":[2,3],"note":"X 面四板的对角差动组合"}]},"verification":{"mesh_elements":349355,"n_cases":27,"zero_diff_pf":4.969297855066593e-09,"max_sym_all_pf":6.465135423376494e-11,"model_sha":"47d2b110dbb3db2ddf851cde43803312242daa306aa2cc1f78e59bcca60f486f","tm_self":30.79973052,"sym_original":3.3429728974506345e-11,"eigmin":3.52998539721155}}</script>
+<script>
+(function () {
+  'use strict';
+
+  var D = JSON.parse(document.getElementById('demo-data').textContent);
+  var NS = 'http://www.w3.org/2000/svg';
+  var SUP = {'-':'⁻','+':'⁺','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function sup(v) { return String(v).split('').map(function (c) { return SUP[c] || c; }).join(''); }
+  function sci(v, d) {
+    if (v === 0) return '0';
+    var a = Math.abs(v).toExponential(d === undefined ? 3 : d).split('e');
+    return (v < 0 ? '−' : '') + a[0] + '×10' + sup(Number(a[1]));
+  }
+  function sciSigned(v, d) { return (v > 0 ? '+' : '') + sci(v, d); }
+  function signedPct(v) {
+    var s = (v * 100).toFixed(2).replace('-', '−');
+    return (v > 0 ? '+' : '') + s + '%';
+  }
+  function pctUnsigned(v) { return (v * 100).toFixed(2) + '%'; }
+  function fmtHval(v) {
+    var a = Math.abs(v);
+    if (a === 0) return '0';
+    if (a >= 100) return (v < 0 ? '−' : '') + a.toFixed(1);
+    if (a >= 1) return (v < 0 ? '−' : '') + a.toFixed(2);
+    if (a >= 0.01) return (v < 0 ? '−' : '') + a.toFixed(3);
+    return sci(v, 1);
+  }
+  function fmtCell(v) {
+    var a = Math.abs(v);
+    if (a < 1e-10) return '≈0';
+    if (a >= 0.01) return (v < 0 ? '−' : '') + a.toFixed(4);
+    return sci(v, 1);
+  }
+  function pad2(n) { return n < 10 ? '0' + n : String(n); }
+
+  // ---------- hero orbit ----------
+  function initHero() {
+    var g = $('#heroOrbit');
+    if (!g) return;
+    D.plates.forEach(function (p, i) {
+      var angle = -90 + i * 20;
+      var rad = angle * Math.PI / 180;
+      var x = Math.cos(rad) * 213;
+      var y = Math.sin(rad) * 213;
+      var rect = document.createElementNS(NS, 'rect');
+      rect.setAttribute('x', '-12'); rect.setAttribute('y', '-4.5');
+      rect.setAttribute('width', '24'); rect.setAttribute('height', '9'); rect.setAttribute('rx', '2.2');
+      rect.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + (angle + 90).toFixed(1) + ')');
+      rect.setAttribute('fill', p.kind === 'inject' ? '#6ad4a5' : '#67b7e8');
+      rect.setAttribute('fill-opacity', '0.86');
+      rect.setAttribute('stroke', '#d8fff8'); rect.setAttribute('stroke-opacity', '0.38'); rect.setAttribute('stroke-width', '0.8');
+      g.appendChild(rect);
+    });
+  }
+
+  // ---------- 19 x 19 capacitance matrix ----------
+  function initMatrix() {
+    var grid = $('#matrixGrid');
+    if (!grid) return;
+    var labels = [];
+    for (var a = 1; a <= 18; a++) labels.push(String(a));
+    labels.push('TM');
+    var maxAbs = Math.max.apply(null, D.matrix.flat().map(Math.abs));
+    function bgOf(v) {
+      var av = Math.abs(v);
+      if (av < 1e-9) return '#f4f8fc';
+      var t = (Math.log10(av) + 9) / (Math.log10(maxAbs) + 9);
+      t = Math.max(0, Math.min(1, t));
+      var alpha = (0.10 + 0.82 * Math.pow(t, 0.85)).toFixed(3);
+      return v >= 0 ? 'rgba(10,155,138,' + alpha + ')' : 'rgba(223,108,79,' + alpha + ')';
+    }
+    function setCell(i, j, node) {
+      var v = D.matrix[i][j];
+      var av = Math.abs(v);
+      $$('.mcell.selected', grid).forEach(function (c) { c.classList.remove('selected'); });
+      if (node) node.classList.add('selected');
+      $('#mxCellCode').textContent = 'C[' + (i + 1) + ',' + (j + 1) + ']';
+      $('#mxCellValue').innerHTML = fmtCell(v) + '<small>pF</small>';
+      var kind, note;
+      if (i === 18 && j === 18) {
+        kind = 'TM 自电容';
+        note = '检验质量的对地自电容。所有与 TM 相关的互电容都可以在最后一行 / 列直接读到。';
+      } else if (i === j) {
+        kind = (i < 18 ? D.plates[i].name : 'TM') + ' 的自电容';
+        note = '该极板对地及对其他导体的总电容（麦克斯韦矩阵对角元 Cᵢᵢ = cᵢ₀ + Σⱼ≠ᵢ cᵢⱼ）；注意该行所有矩阵元之和等于极板对地电容 cᵢ₀，而非自电容 Cᵢᵢ。';
+      } else if (i === 18 || j === 18) {
+        var p = D.plates[i === 18 ? j : i];
+        kind = 'TM ↔ ' + p.short + ' 互电容';
+        note = '|C| = ' + av.toFixed(4) + ' pF。非对角元为负的麦克斯韦电容；真正用于能量公式的是矩阵元本身。';
+      } else if (av < 1e-9) {
+        kind = '极板 ' + (i + 1) + ' ↔ 极板 ' + (j + 1) + ' · 近零项';
+        note = '接近 0，主要来自数值残差或很弱的边缘耦合。热图里这些格子保持浅色。';
+      } else {
+        kind = '极板 ' + (i + 1) + ' ↔ 极板 ' + (j + 1) + ' 互电容';
+        note = '极板之间的直接互电容；数值通常远小于对角元和 TM 行 / 列。';
+      }
+      $('#mxCellKind').textContent = kind;
+      $('#mxCellNote').textContent = note;
+    }
+    grid.innerHTML = '';
+    var corner = document.createElement('div');
+    corner.className = 'mx-corner'; corner.innerHTML = 'i↓<br>j→';
+    grid.appendChild(corner);
+    labels.forEach(function (l, j) {
+      var h = document.createElement('div'); h.className = 'mx-axis' + (j === 18 ? ' tm' : '');
+      h.textContent = l; grid.appendChild(h);
+    });
+    for (var i = 0; i < 19; i++) {
+      var rh = document.createElement('div'); rh.className = 'mx-axis' + (i === 18 ? ' tm' : '');
+      rh.textContent = labels[i]; grid.appendChild(rh);
+      for (var j = 0; j < 19; j++) {
+        var v = D.matrix[i][j];
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'mcell'; b.dataset.i = i; b.dataset.j = j;
+        b.style.background = bgOf(v);
+        b.setAttribute('aria-label', 'C ' + (i + 1) + ',' + (j + 1) + ' = ' + fmtCell(v) + ' pF');
+        b.title = 'C[' + (i + 1) + ',' + (j + 1) + '] = ' + fmtCell(v) + ' pF';
+        grid.appendChild(b);
+      }
+    }
+    grid.addEventListener('pointerover', function (ev) {
+      var c = ev.target.closest ? ev.target.closest('.mcell') : null;
+      if (c) setCell(Number(c.dataset.i), Number(c.dataset.j), c);
+    });
+    grid.addEventListener('focusin', function (ev) {
+      var c = ev.target.closest ? ev.target.closest('.mcell') : null;
+      if (c) setCell(Number(c.dataset.i), Number(c.dataset.j), c);
+    });
+    var initial = grid.querySelector('.mcell[data-i="18"][data-j="18"]');
+    if (initial) setCell(18, 18, initial);
+    var gmax = Math.max.apply(null, D.groups.map(function (g) { return g.max; }));
+    var gh = D.groups.map(function (g) {
+      var range = (g.max - g.min) < 0.0005 ? g.min.toFixed(3) : g.min.toFixed(3) + '–' + g.max.toFixed(3);
+      var width = Math.max(4, g.max / gmax * 100);
+      return '<div class="group-row"><span class="gname">' + esc(g.name) + '</span><span class="gbar"><i style="width:' + width.toFixed(1) + '%"></i></span><span class="gvalue">' + range + ' pF</span></div>';
+    }).join('');
+    $('#mxGroups').innerHTML = gh;
+  }
+
+  // ---------- stiffness cards and old/new log plots ----------
+  function drawLogChart(containerId, rows) {
+    var el = document.getElementById(containerId);
+    if (!el) return;
+    var vals = [];
+    rows.forEach(function (r) { vals.push(Math.abs(r.old), Math.abs(r.fit)); });
+    var lo = Math.floor(Math.log10(Math.min.apply(null, vals)));
+    var hi = Math.ceil(Math.log10(Math.max.apply(null, vals)));
+    var span = hi - lo;
+    var ticks = [];
+    for (var e = lo; e <= hi; e++) ticks.push(e);
+    function pos(v) { return (Math.log10(Math.abs(v)) - lo) / span * 100; }
+    function tickHtml() {
+      return ticks.map(function (e) { return '<span class="log-tick" style="left:' + ((e - lo) / span * 100).toFixed(2) + '%">10' + sup(e) + '</span>'; }).join('');
+    }
+    var html = rows.map(function (r) {
+      var a = Math.min(pos(r.old), pos(r.fit));
+      var w = Math.abs(pos(r.old) - pos(r.fit));
+      return '<div class="log-row"><div class="log-sym">' + esc(r.symbol) + '</div><div>' +
+        '<div class="log-track">' + tickHtml() +
+        '<span class="log-connect" style="left:' + a.toFixed(2) + '%;width:' + w.toFixed(2) + '%"></span>' +
+        '<span class="log-marker old" style="left:' + pos(r.old).toFixed(2) + '%" title="旧重划网格：' + sciSigned(r.old, 3) + ' ' + esc(r.unit) + '"></span>' +
+        '<span class="log-marker new" style="left:' + pos(r.fit).toFixed(2) + '%" title="固定网格拟合：' + sciSigned(r.fit, 3) + ' ' + esc(r.unit) + '"></span>' +
+        '</div>' +
+        '<div class="log-caption">' +
+          '<span class="' + (r.old > 0 ? 'is-pos' : '') + '"><i class="dot old"></i>旧 <b>' + sciSigned(r.old, 3) + '</b></span>' +
+          '<span><i class="dot new"></i>新 <b>' + sciSigned(r.fit, 3) + '</b></span>' +
+        '</div></div></div>';
+    }).join('');
+    el.innerHTML = html;
+    el.setAttribute('role', 'img');
+    el.setAttribute('aria-label', '旧重划网格与固定网格拟合的刚度绝对值对数对比；' + rows.map(function (r) { return r.symbol + ' 旧 ' + sciSigned(r.old, 3) + '，新 ' + sciSigned(r.fit, 3); }).join('；'));
+  }
+
+  function initStiffness() {
+    var cards = $('#stiffCards');
+    if (!cards) return;
+    cards.innerHTML = D.stiffness.map(function (r) {
+      return '<article class="card kcard"><div class="kcard-top"><div><div class="k-symbol">' + esc(r.symbol) + '</div></div><div class="k-name">' + esc(r.name) + '</div></div>' +
+        '<div class="k-value">' + sci(r.fit, 3) + '</div>' +
+        '<div class="k-unit">' + esc(r.unit) + ' · 1 V 注入</div>' +
+        '<span class="k-pill">小步长散布 ' + r.spread.toFixed(2) + '%</span></article>';
+    }).join('');
+    drawLogChart('chartTrans', D.stiffness.filter(function (r) { return !r.isRot; }));
+    drawLogChart('chartRot', D.stiffness.filter(function (r) { return r.isRot; }));
+    var posOld = D.stiffness.filter(function (r) { return r.old > 0; }).map(function (r) { return r.symbol; });
+    var x = D.stiffness.find(function (r) { return r.id === 'x'; });
+    var y = D.stiffness.find(function (r) { return r.id === 'y'; });
+    var z = D.stiffness.find(function (r) { return r.id === 'z'; });
+    var ratioX = Math.abs(x.fit / x.analytic).toFixed(1);
+    var lowY = Math.round((1 - Math.abs(y.fit / y.analytic)) * 100);
+    var lowZ = Math.round((1 - Math.abs(z.fit / z.analytic)) * 100);
+    var html = '<strong>修正不只是“数值大小”：</strong> 旧法有 ' + posOld.length + ' 项为正（' + posOld.join('、') + '），与静电软化矛盾；固定网格新法 ' + D.stiffness.length + ' 项全负。' +
+      '旧平行板简化式只把各面的 c<sub>iT</sub>/g<sub>i</sub>² 相加：x 的完整场值约为它的 ' + ratioX + ' 倍，y、z 分别约低 ' + lowY + '%、' + lowZ + '%，只能当量级校核。';
+    $('#stiffInsight').innerHTML = html;
+  }
+
+  // ---------- amplitude convergence chart ----------
+  var stepDof = null;
+  function tickDigits(step) {
+    var a = Math.abs(step);
+    if (a >= 1) return 0;
+    if (a >= 0.1) return 1;
+    if (a >= 0.01) return 2;
+    if (a >= 0.001) return 3;
+    return 4;
+  }
+  function niceStep(raw) {
+    var p = Math.pow(10, Math.floor(Math.log10(raw)));
+    var n = raw / p;
+    var m = n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10;
+    return m * p;
+  }
+  function renderStep(id) {
+    stepDof = id;
+    var r = D.stiffness.find(function (x) { return x.id === id; });
+    if (!r) return;
+    $$('#stepTabs button').forEach(function (b) {
+      var on = b.dataset.dof === id; b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    var steps = r.steps;
+    var vals = steps.map(function (s) { return s.devPct; });
+    var lo = Math.min.apply(null, [0].concat(vals));
+    var hi = Math.max.apply(null, [0].concat(vals));
+    if (hi - lo < 0.08) { lo = -0.1; hi = 0.1; }
+    var pad = Math.max((hi - lo) * 0.09, 0.015);
+    lo -= pad; hi += pad;
+    var step = niceStep((hi - lo) / 4);
+    var yMin = Math.floor(lo / step) * step;
+    var yMax = Math.ceil(hi / step) * step;
+    if (yMin === yMax) yMax = yMin + step;
+    var ticks = [];
+    for (var tv = yMin; tv <= yMax + step * 0.002; tv += step) ticks.push(Number(tv.toFixed(8)));
+    var W = 760, H = 306, L = 66, R = 55, T = 25, B = 48;
+    var pw = W - L - R, ph = H - T - B;
+    function X(i) { return L + (steps.length === 1 ? pw / 2 : i * pw / (steps.length - 1)); }
+    function Y(v) { return T + (yMax - v) / (yMax - yMin) * ph; }
+    var dig = tickDigits(step);
+    var grid = ticks.map(function (t) {
+      var yy = Y(t);
+      return '<line x1="' + L + '" y1="' + yy.toFixed(2) + '" x2="' + (W - R) + '" y2="' + yy.toFixed(2) + '" stroke="#e2ebf3" stroke-width="1"/>' +
+        '<text x="' + (L - 10) + '" y="' + (yy + 4).toFixed(2) + '" text-anchor="end" font-size="11" font-family="Cascadia Mono,Consolas,monospace" fill="#71859a">' + t.toFixed(dig).replace('-', '−') + '%</text>';
+    }).join('');
+    var pts = steps.map(function (s, i) { return X(i).toFixed(2) + ',' + Y(s.devPct).toFixed(2); }).join(' ');
+    var dots = steps.map(function (s, i) {
+      var cx = X(i), cy = Y(s.devPct);
+      var desc = r.symbol + ' ' + s.ampLabel + '：k=' + sci(s.k, 3) + ' ' + r.unit + '，偏差 ' + (s.devPct >= 0 ? '+' : '') + s.devPct.toFixed(3) + '%';
+      return '<circle cx="' + cx.toFixed(2) + '" cy="' + cy.toFixed(2) + '" r="' + (s.excluded ? '6' : '5.2') + '" fill="' + (s.excluded ? '#fff' : '#0a9b8a') + '" stroke="' + (s.excluded ? '#df6c4f' : '#fff') + '" stroke-width="' + (s.excluded ? '2.4' : '1.8') + '"><title>' + esc(desc) + '</title></circle>' +
+        '<text x="' + cx.toFixed(2) + '" y="' + (H - 18) + '" text-anchor="middle" font-size="12" font-family="Cascadia Mono,Consolas,monospace" fill="#5b6e84">' + esc(s.ampLabel) + '</text>';
+    }).join('');
+    var xmark = steps.some(function (s) { return s.excluded; }) ? '<text x="' + (W - R - 4) + '" y="' + (Y(steps[steps.length - 1].devPct) - 14).toFixed(2) + '" text-anchor="end" font-size="11" fill="#ad5b3f">不参与拟合</text>' : '';
+    var aria = r.symbol + ' 刚度的逐步长收敛图：' + steps.map(function (s) { return s.ampLabel + '，偏差 ' + s.devPct.toFixed(3) + '%'; }).join('；');
+    var svg = '<svg class="conv-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '">' +
+      '<line x1="' + L + '" y1="' + Y(0).toFixed(2) + '" x2="' + (W - R) + '" y2="' + Y(0).toFixed(2) + '" stroke="#8ccfbe" stroke-width="1.5" stroke-dasharray="4 5"/>' +
+      grid +
+      '<polyline fill="none" stroke="#0a9b8a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="' + pts + '"/>' + dots + xmark + '</svg>';
+    $('#convChart').innerHTML = svg;
+    $('#stepSpread').textContent = '小步长散布 ' + r.spread.toFixed(2) + '%';
+    $('#stepDofLabel').textContent = r.symbol + ' · ' + r.name;
+    $('#stepFit').textContent = '推荐 k_fit = ' + sci(r.fit, 3) + ' ' + r.unit + '（小步长对 a² 线性外推）';
+    var chips = steps.map(function (s) {
+      return '<span class="step-value' + (s.excluded ? ' excluded' : '') + '" title="' + esc(s.ampLabel) + '：k = ' + sci(s.k, 3) + ' ' + esc(r.unit) + '，相对推荐值 ' + (s.devPct >= 0 ? '+' : '') + s.devPct.toFixed(3) + '%">' + esc(s.ampLabel) + ' → ' + sci(s.k, 3) + (s.excluded ? ' *' : '') + '</span>';
+    }).join('');
+    $('#stepValues').innerHTML = chips;
+    var inc = steps.filter(function (s) { return !s.excluded; });
+    var ex = steps.filter(function (s) { return s.excluded; });
+    var maxDev = Math.max.apply(null, inc.map(function (s) { return Math.abs(s.devPct); }));
+    var note = inc.length + ' 个步长参与拟合，最大相对偏差 ' + maxDev.toFixed(2) + '%。';
+    if (ex.length) {
+      note += ' ' + ex.map(function (s) { return s.ampLabel + ' 的偏差为 ' + (s.devPct >= 0 ? '+' : '') + s.devPct.toFixed(2) + '%'; }).join('；') + '，仅作大步长对照，不参与拟合。';
+    }
+    $('#stepNote').textContent = note;
+  }
+  function initSteps() {
+    var tabs = $('#stepTabs');
+    if (!tabs) return;
+    D.stiffness.forEach(function (r) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'pill'; b.dataset.dof = r.id; b.textContent = r.symbol;
+      b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', 'false');
+      tabs.appendChild(b);
+    });
+    tabs.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button[data-dof]') : null;
+      if (b) renderStep(b.dataset.dof);
+    });
+    renderStep('x');
+  }
+
+  // ---------- six-channel sensitivity and crosstalk ----------
+  var chanMode = 'crosstalk';
+  function showChanCell(i, j) {
+    var L = D.readout.labels;
+    var el = $('#chanHover');
+    if (chanMode === 'crosstalk') {
+      if (i === j) {
+        el.innerHTML = '对角基准：输出 <b>' + esc(L[i]) + '</b> ← 输入 <b>' + esc(L[j]) + '</b>：<b>100%</b>（该列归一化的分母）。';
+      } else {
+        el.innerHTML = '输入 <b>' + esc(L[j]) + '</b> → 输出 <b>' + esc(L[i]) + '</b>：<b>' + signedPct(D.readout.X[i][j]) + '</b>（逐列归一）。';
+      }
+    } else {
+      el.innerHTML = '输入 <b>' + esc(L[j]) + '</b> → 输出 <b>' + esc(L[i]) + '</b>：<b>' + fmtHval(D.readout.H[i][j]) + '</b> pC/m（25 mm 力臂归一）。';
+    }
+  }
+  function renderChan() {
+    var H = D.readout.H, X = D.readout.X, L = D.readout.labels;
+    var isXT = chanMode === 'crosstalk';
+    $$('[data-chan-mode]').forEach(function (b) {
+      var on = b.dataset.chanMode === chanMode;
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    var maxH = 0;
+    H.forEach(function (r) { r.forEach(function (v) { maxH = Math.max(maxH, Math.abs(v)); }); });
+    var html = '<table class="chan-table" aria-label="六路差分通道灵敏度矩阵"><thead><tr><th class="rowh" scope="col">输出↓<br>输入→</th>';
+    L.forEach(function (l) { html += '<th scope="col">' + esc(l) + '</th>'; });
+    html += '</tr></thead><tbody>';
+    for (var i = 0; i < 6; i++) {
+      html += '<tr><th class="rowh" scope="row">' + esc(L[i]) + '</th>';
+      for (var j = 0; j < 6; j++) {
+        var fill, color, text, cls = 'chan-cell', aria;
+        if (isXT) {
+          var frac = X[i][j];
+          if (i === j) { fill = '#edf7f4'; color = '#087266'; text = '100%'; cls += ' diag'; }
+          else {
+            var ratio = Math.min(1, Math.abs(frac) / D.readout.maxCrosstalk);
+            var alpha = (0.07 + 0.83 * Math.pow(ratio, 0.85)).toFixed(3);
+            fill = 'rgba(10,155,138,' + alpha + ')'; color = Number(alpha) > 0.58 ? '#fff' : '#10243b';
+            text = frac * 100 === 0 ? '0' : (frac * 100).toFixed(2).replace('-', '−') + '%';
+            if (Math.abs(frac) < 0.000005) cls += ' zero';
+          }
+          aria = '输出 ' + L[i] + '，输入 ' + L[j] + '，串扰 ' + signedPct(frac);
+        } else {
+          var v = H[i][j];
+          var rr = Math.min(1, Math.abs(v) / maxH);
+          var aa = (0.05 + 0.88 * Math.pow(rr, 0.55)).toFixed(3);
+          fill = v >= 0 ? 'rgba(10,155,138,' + aa + ')' : 'rgba(223,108,79,' + aa + ')';
+          color = Number(aa) > 0.58 ? '#fff' : '#10243b';
+          text = fmtHval(v);
+          if (i === j) cls += ' diag';
+          if (Math.abs(v) < 0.00001) cls += ' zero';
+          aria = '输出 ' + L[i] + '，输入 ' + L[j] + '，灵敏度 ' + fmtHval(v) + ' pC/m';
+        }
+        html += '<td><button type="button" class="' + cls + '" data-ri="' + i + '" data-ci="' + j + '" style="background:' + fill + ';color:' + color + '" aria-label="' + esc(aria) + '">' + text + '</button></td>';
+      }
+      html += '</tr>';
+    }
+    html += '</tbody></table>';
+    $('#chanTable').innerHTML = html;
+    $('#chanTitle').textContent = isXT ? '逐列归一后的串扰' : '灵敏度矩阵 H · 25 mm 力臂归一';
+    $('#chanSub').textContent = isXT ? '每列除以该输入方向的对角灵敏度；对角线 = 100%（归一基准），非对角是串扰占该输入的比例。' : '输出 = 通道；输入 = 位移 / 转角。单位 pC/m（1 V 注入）；转动输入按 25 mm 力臂等效。';
+    $('#chanLegendText').textContent = isXT ? '色深 = |串扰|；单位 %；悬停格子看输入 → 输出' : '色深 = |H| / 最大 |H|；青=正，珊瑚=负；悬停格子看具体值';
+    var wc = D.readout.topCouplings[0];
+    var wcNote = wc ? ('例如最大交叉项 ' + L[wc.from] + ' 输入 → ' + L[wc.to] + ' 输出为 ' + signedPct(wc.value) + '。') : '';
+    $('#chanHover').textContent = isXT ? ('如何读：每列除以该列对角灵敏度；' + wcNote) : '单位 pC/m（25 mm 力臂归一，1 V 注入）；对角元是每个输出的灵敏度，非对角是小量。';
+  }
+  function initReadout() {
+    var table = $('#chanTable');
+    if (!table) return;
+    var read = D.readout;
+    $('#metricCond').textContent = read.cond.toFixed(2);
+    $('#metricCrosstalk').textContent = pctUnsigned(read.maxCrosstalk);
+    var wc = read.topCouplings[0];
+    $('#metricWorst').textContent = read.labels[wc.from] + '→' + read.labels[wc.to];
+    var svMax = read.singular[0];
+    $('#svList').innerHTML = read.singular.map(function (v, i) {
+      return '<div class="sv-row"><span>σ' + (i + 1) + '</span><span class="sv-track"><i style="width:' + (v / svMax * 100).toFixed(1) + '%"></i></span><span class="sv-val">' + v.toFixed(2) + '</span></div>';
+    }).join('');
+    $('#couplingList').innerHTML = read.topCouplings.map(function (c) {
+      return '<li><span class="flow">' + esc(read.labels[c.from]) + ' 输入 → ' + esc(read.labels[c.to]) + ' 输出</span><span class="cval">' + signedPct(c.value) + '</span></li>';
+    }).join('');
+    $('#chanDefs').innerHTML = read.channels.map(function (c) {
+      return '<div class="chan-def" title="' + esc(c.note) + '"><b>' + esc(c.symbol) + '</b><span>' + esc(c.expr) + '</span></div>';
+    }).join('');
+    $$('[data-chan-mode]').forEach(function (b) {
+      b.addEventListener('click', function () { chanMode = b.dataset.chanMode; renderChan(); });
+    });
+    table.addEventListener('pointerover', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('.chan-cell') : null;
+      if (b) showChanCell(Number(b.dataset.ri), Number(b.dataset.ci));
+    });
+    table.addEventListener('focusin', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('.chan-cell') : null;
+      if (b) showChanCell(Number(b.dataset.ri), Number(b.dataset.ci));
+    });
+    renderChan();
+  }
+
+  // ---------- electrode explorer ----------
+  function initElectrode() {
+    var faces = {
+      xp: [
+        {n:2, left:9, top:9, w:27, h:82},
+        {n:1, left:64, top:9, w:27, h:82}
+      ],
+      yp: [
+        {n:7, left:11, top:7, w:78, h:24},
+        {n:5, left:11, top:38, w:78, h:24},
+        {n:8, left:11, top:69, w:78, h:24}
+      ],
+      zp: [
+        {n:12, left:7, top:5, w:23, h:90},
+        {n:11, left:70, top:5, w:23, h:90},
+        {n:15, left:36, top:8, w:28, h:25},
+        {n:16, left:36, top:67, w:28, h:25}
+      ]
+    };
+    var boxes = $$('.facebox');
+    boxes.forEach(function (box) {
+      var cfg = faces[box.dataset.face] || [];
+      cfg.forEach(function (part) {
+        var p = D.plates[part.n - 1];
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'faceplate ' + (p.kind === 'inject' ? 'inj' : 'sense');
+        b.dataset.plate = part.n; b.textContent = p.short;
+        b.style.left = part.left + '%'; b.style.top = part.top + '%';
+        b.style.width = part.w + '%'; b.style.height = part.h + '%';
+        b.title = p.name + ' · 与 TM 互电容 ' + p.tm.toFixed(4) + ' pF';
+        b.setAttribute('aria-label', p.name + '，' + (p.kind === 'inject' ? '注入极板' : '感应极板'));
+        b.addEventListener('click', function () { selectPlate(part.n); });
+        box.appendChild(b);
+      });
+    });
+    function selectPlate(n) {
+      var p = D.plates[n - 1];
+      $$('.faceplate').forEach(function (b) { b.classList.toggle('active', Number(b.dataset.plate) === n); });
+      $('#pdId').textContent = 'PLATE ' + pad2(n) + ' · ' + (p.kind === 'inject' ? 'INJECTION' : 'SENSING');
+      $('#pdName').textContent = p.name;
+      $('#pdMutual').textContent = p.tm.toFixed(4) + ' pF';
+      $('#pdSelf').textContent = p.self.toFixed(4) + ' pF';
+      var used = D.readout.channels.filter(function (c) { return c.pos.indexOf(n) !== -1 || c.neg.indexOf(n) !== -1; });
+      if (used.length) {
+        $('#pdUsed').innerHTML = '参与输出通道：' + used.map(function (c) { return '<span class="tag teal">' + esc(c.symbol) + '</span>'; }).join(' ');
+      } else {
+        $('#pdUsed').innerHTML = '<span class="tag">注入极板 · 不进入 12 块感应板的差分组合</span>';
+      }
+      var detail = $('#plateDetail');
+      detail.style.borderColor = p.kind === 'inject' ? '#b2dfc4' : '#c2d9f2';
+    }
+    selectPlate(1);
+  }
+
+  // ---------- nav state ----------
+  function initNav() {
+    var links = $$('.topnav a');
+    if (!links.length || !('IntersectionObserver' in window)) return;
+    var map = {};
+    links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          links.forEach(function (a) { a.classList.remove('active'); });
+          if (map[en.target.id]) map[en.target.id].classList.add('active');
+        }
+      });
+    }, {rootMargin: '-28% 0px -62% 0px', threshold: 0});
+    Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) obs.observe(el); });
+  }
+
+  function init() {
+    initHero();
+    initMatrix();
+    initStiffness();
+    initSteps();
+    initReadout();
+    initElectrode();
+    initNav();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
